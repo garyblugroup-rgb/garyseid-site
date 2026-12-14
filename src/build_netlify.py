@@ -94,7 +94,7 @@ assert 'class="draft"' not in guide
 
 # real contact form for Netlify
 fs = contact.index('<form'); fe = contact.index('</form>') + 7
-form = '''<form class="lead" name="contact" method="POST" action="/thanks/" data-netlify="true" netlify-honeypot="company">
+form = '''<form class="lead" name="contact" method="POST" action="/thanks/" data-netlify="true" netlify-honeypot="company" data-netlify-recaptcha="true">
         <input type="hidden" name="form-name" value="contact">
         <p hidden><label>Leave this empty <input name="company"></label></p>
         <h3>Send Gary a message</h3>
@@ -108,6 +108,7 @@ form = '''<form class="lead" name="contact" method="POST" action="/thanks/" data
           <label for="f-state">Where?<select id="f-state" name="state"><option>Missouri</option><option>Illinois</option><option>Not sure yet</option></select></label>
         </div>
         <label for="f-msg">Message<textarea id="f-msg" name="message" rows="4" placeholder="Tell me a little about your plans and timeline."></textarea></label>
+        <div data-netlify-recaptcha="true"></div>
         <button class="btn primary" type="submit" style="justify-self:start">Send message</button>
         <p class="note" style="margin:0;font-size:.85rem">I agree to be contacted by Blu Group LLC and Gary Seid via call, email, and text for real estate services. To opt out, you can reply &#39;stop&#39; at any time or reply &#39;help&#39; for assistance. Message and data rates may apply. Message frequency may vary. See the <a href="/privacy/">privacy policy</a>.</p>
       </form>'''
@@ -118,7 +119,7 @@ contact = contact.replace('<strong>gary@blustl.com</strong>', '<strong><a class=
 contact = contact.replace('<p class="note" style="font-size:1.05rem">Call or text anytime. I usually reply the same day.</p>',
   '<p class="note" style="font-size:1.05rem">Buying or selling, call or text anytime. I usually reply the same day.</p>')
 
-hv_form = """<form class="lead" name="home-value" method="POST" action="/thanks/" data-netlify="true" netlify-honeypot="company">
+hv_form = """<form class="lead" name="home-value" method="POST" action="/thanks/" data-netlify="true" netlify-honeypot="company" data-netlify-recaptcha="true">
         <input type="hidden" name="form-name" value="home-value">
         <p hidden><label>Leave this empty <input name="company"></label></p>
         <h3>Request your free home value analysis</h3>
@@ -130,6 +131,7 @@ hv_form = """<form class="lead" name="home-value" method="POST" action="/thanks/
         <label for="hv-address">Property address<input id="hv-address" name="address" autocomplete="street-address" required></label>
         <label for="hv-when">When are you thinking of selling?<select id="hv-when" name="timeframe"><option>In the next 3 months</option><option>3\u20136 months</option><option>6\u201312 months</option><option>Just curious what it's worth</option></select></label>
         <label for="hv-msg">Anything I should know?<textarea id="hv-msg" name="message" rows="3" placeholder="Updates you've made, condition, anything unusual."></textarea></label>
+        <div data-netlify-recaptcha="true"></div>
         <button class="btn primary" type="submit" style="justify-self:start">Request my free analysis</button>
         <p class="note" style="margin:0;font-size:.85rem">I agree to be contacted by Blu Group LLC and Gary Seid via call, email, and text for real estate services. To opt out, you can reply &#39;stop&#39; at any time or reply &#39;help&#39; for assistance. Message and data rates may apply. Message frequency may vary. See the <a href="/privacy/">privacy policy</a>.</p>
       </form>"""

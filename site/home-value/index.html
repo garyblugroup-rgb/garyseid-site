@@ -129,7 +129,7 @@ window.widgetTracker("send", "pageview");
         <h2>Request your free analysis</h2>
         <p class="note" style="font-size:1.05rem">I'll usually have it ready within a couple of days. Curious but not selling yet? That's fine — most people start there.</p>
       </div>
-      <form class="lead" name="home-value" method="POST" action="/thanks/" data-netlify="true" netlify-honeypot="company">
+      <form class="lead" name="home-value" method="POST" action="/thanks/" data-netlify="true" netlify-honeypot="company" data-netlify-recaptcha="true">
         <input type="hidden" name="form-name" value="home-value">
         <p hidden><label>Leave this empty <input name="company"></label></p>
         <h3>Request your free home value analysis</h3>
@@ -141,6 +141,7 @@ window.widgetTracker("send", "pageview");
         <label for="hv-address">Property address<input id="hv-address" name="address" autocomplete="street-address" required></label>
         <label for="hv-when">When are you thinking of selling?<select id="hv-when" name="timeframe"><option>In the next 3 months</option><option>3–6 months</option><option>6–12 months</option><option>Just curious what it's worth</option></select></label>
         <label for="hv-msg">Anything I should know?<textarea id="hv-msg" name="message" rows="3" placeholder="Updates you've made, condition, anything unusual."></textarea></label>
+        <div data-netlify-recaptcha="true"></div>
         <button class="btn primary" type="submit" style="justify-self:start">Request my free analysis</button>
         <p class="note" style="margin:0;font-size:.85rem">I agree to be contacted by Blu Group LLC and Gary Seid via call, email, and text for real estate services. To opt out, you can reply &#39;stop&#39; at any time or reply &#39;help&#39; for assistance. Message and data rates may apply. Message frequency may vary. See the <a href="/privacy/">privacy policy</a>.</p>
       </form>

@@ -108,7 +108,7 @@ window.widgetTracker("send", "pageview");
           <p class="note" style="margin-top:16px">Not ready to talk yet? Start with the <a href="/buyer-guide/">Buyer Guide</a> or the <a href="/seller-guide/">Seller Guide</a>.</p>
         </div>
       </div>
-      <form class="lead" name="contact" method="POST" action="/thanks/" data-netlify="true" netlify-honeypot="company">
+      <form class="lead" name="contact" method="POST" action="/thanks/" data-netlify="true" netlify-honeypot="company" data-netlify-recaptcha="true">
         <input type="hidden" name="form-name" value="contact">
         <p hidden><label>Leave this empty <input name="company"></label></p>
         <h3>Send Gary a message</h3>
@@ -122,6 +122,7 @@ window.widgetTracker("send", "pageview");
           <label for="f-state">Where?<select id="f-state" name="state"><option>Missouri</option><option>Illinois</option><option>Not sure yet</option></select></label>
         </div>
         <label for="f-msg">Message<textarea id="f-msg" name="message" rows="4" placeholder="Tell me a little about your plans and timeline."></textarea></label>
+        <div data-netlify-recaptcha="true"></div>
         <button class="btn primary" type="submit" style="justify-self:start">Send message</button>
         <p class="note" style="margin:0;font-size:.85rem">I agree to be contacted by Blu Group LLC and Gary Seid via call, email, and text for real estate services. To opt out, you can reply &#39;stop&#39; at any time or reply &#39;help&#39; for assistance. Message and data rates may apply. Message frequency may vary. See the <a href="/privacy/">privacy policy</a>.</p>
       </form>
