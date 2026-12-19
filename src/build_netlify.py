@@ -437,6 +437,7 @@ NAV_SELL_EXTRA = '<a href="/buy-and-sell-at-the-same-time/">Buy and Sell Togethe
 def nav_for(key):
     h = fix_links(header)
     live = {r['path'] for r in ce.all_entries(SITE) if not r['preview']}
+    if _rc_groups: live.add('/resources/')
     if '/buy-and-sell-at-the-same-time/' in live:
         h = h.replace('<a href="/seller-guide/#s-faq">Seller FAQ</a>', NAV_SELL_EXTRA + '<a href="/seller-guide/#s-faq">Seller FAQ</a>', 1)
     extra = ''

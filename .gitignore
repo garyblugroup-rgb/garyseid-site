@@ -4,3 +4,4 @@ src/netlify/
 src/gary-seid-site.html
 src/preview.html
 src/fnbuild/links.mjs
+src/__pycache__/

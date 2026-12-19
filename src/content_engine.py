@@ -717,7 +717,7 @@ def render_item(site, it, backlinks):
         main += '<div class="creds" aria-label="Facts">%s</div>' % ''.join('<span>%s</span>' % e(x) for x in fm['facts'])
     main += '<div class="short-answer"><strong>The short answer</strong><p>%s</p></div>' % inline(fm['summary'], ctx)
     if it.type == 'guide' and len(ctx.h2) >= 5:
-        main += '<nav class="toc" aria-label="On this page"><strong>On this page</strong><ol>%s</ol></nav>' % ''.join(
+        main += '<nav class="onpage" aria-label="On this page"><strong>On this page</strong><ol>%s</ol></nav>' % ''.join(
             '<li><a href="#%s">%s</a></li>' % (sid, t) for sid, t in ctx.h2)
     if it.type == 'case-study':
         main += case_sections(fm, ctx)
@@ -933,8 +933,8 @@ EXTRA_CSS = """
 .short-answer strong{font:700 .78rem/1 var(--body);letter-spacing:.12em;text-transform:uppercase;color:var(--sky-ink)}
 .short-answer p{margin-top:8px;font-size:1.06rem}
 .callout{border:1px solid var(--line);background:var(--surface);border-radius:var(--r);padding:16px 20px;display:grid;gap:8px}
-.toc{border:1px solid var(--line);background:var(--surface);border-radius:var(--r);padding:16px 20px}
-.toc ol{margin:8px 0 0;padding-left:20px;display:grid;gap:4px}
+.onpage{border:1px solid var(--line);background:var(--surface);border-radius:var(--r);padding:16px 20px}
+.onpage ol{margin:8px 0 0;padding-left:20px;display:grid;gap:4px}
 .tbl{overflow-x:auto}
 ol.plain{margin:0;padding-left:22px;display:grid;gap:6px}
 .prose ul{margin:0;padding-left:20px;display:grid;gap:6px}
