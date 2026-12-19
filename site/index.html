@@ -19,19 +19,92 @@
 <link rel="stylesheet" href="/styles.css">
 <script type="application/ld+json">
 {
-  "@context": "https://schema.org",
-  "@type": "RealEstateAgent",
-  "name": "Gary Seid",
-  "jobTitle": "REALTOR®, Broker Associate",
-  "worksFor": {"@type": "Organization", "name": "The Blu Group Real Estate, powered by Keller Williams Marquee"},
-  "telephone": "+1-314-494-6038",
-  "email": "gary@blustl.com",
-  "url": "https://www.garyseid.com",
-  "address": {"@type": "PostalAddress", "streetAddress": "1254 University Dr, Ste 200", "addressLocality": "Edwardsville", "addressRegion": "IL", "postalCode": "62025", "addressCountry": "US"},
-  "areaServed": ["St. Louis, MO", "St. Louis County, MO", "Edwardsville, IL", "Belleville, IL", "East St. Louis, IL", "Cahokia Heights, IL", "Metro East, IL"],
-  "knowsAbout": ["First-time homebuyers", "Residential real estate", "Seller representation", "Buyer representation", "FHA loans", "USDA loans"],
-  "alumniOf": [{"@type": "CollegeOrUniversity", "name": "Washington University in St. Louis"}, {"@type": "CollegeOrUniversity", "name": "University of Oregon"}],
-  "sameAs": ["https://garyseid.kw.com", "https://www.linkedin.com/in/garyseid", "https://www.instagram.com/garyseid", "https://www.facebook.com/garyseid", "https://x.com/garyseid", "https://www.homes.com/real-estate-agents/gary-seid/x9nht8q/", "https://www.realtrends.com/agent-profile/gary-seid-illinois/", "https://www.fastexpert.com/agents/gary-seid-37741/", "https://maps.google.com/?cid=13110161515240779480"]
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Organization",
+   "@id": "https://www.garyseid.com/#org",
+   "name": "The Blu Group Real Estate, powered by Keller Williams Marquee",
+   "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "1254 University Dr, Ste 200",
+    "addressLocality": "Edwardsville",
+    "addressRegion": "IL",
+    "postalCode": "62025",
+    "addressCountry": "US"
+   }
+  },
+  {
+   "@type": "RealEstateAgent",
+   "@id": "https://www.garyseid.com/#agent",
+   "name": "Gary Seid",
+   "url": "https://www.garyseid.com",
+   "telephone": "+1-314-494-6038",
+   "email": "gary@blustl.com",
+   "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "1254 University Dr, Ste 200",
+    "addressLocality": "Edwardsville",
+    "addressRegion": "IL",
+    "postalCode": "62025",
+    "addressCountry": "US"
+   },
+   "areaServed": [
+    "St. Louis, MO",
+    "St. Louis County, MO",
+    "Edwardsville, IL",
+    "Belleville, IL",
+    "East St. Louis, IL",
+    "Cahokia Heights, IL",
+    "Metro East, IL"
+   ],
+   "sameAs": [
+    "https://garyseid.kw.com",
+    "https://www.linkedin.com/in/garyseid",
+    "https://www.instagram.com/garyseid",
+    "https://www.facebook.com/garyseid",
+    "https://x.com/garyseid",
+    "https://www.homes.com/real-estate-agents/gary-seid/x9nht8q/",
+    "https://www.realtrends.com/agent-profile/gary-seid-illinois/",
+    "https://www.fastexpert.com/agents/gary-seid-37741/",
+    "https://maps.google.com/?cid=13110161515240779480"
+   ],
+   "parentOrganization": {
+    "@id": "https://www.garyseid.com/#org"
+   },
+   "employee": {
+    "@id": "https://www.garyseid.com/#person"
+   }
+  },
+  {
+   "@type": "Person",
+   "@id": "https://www.garyseid.com/#person",
+   "name": "Gary Seid",
+   "jobTitle": "REALTOR®, Broker Associate",
+   "url": "https://www.garyseid.com",
+   "worksFor": {
+    "@id": "https://www.garyseid.com/#org"
+   },
+   "knowsAbout": [
+    "First-time homebuyers",
+    "Residential real estate",
+    "Seller representation",
+    "Buyer representation",
+    "FHA loans",
+    "USDA loans"
+   ],
+   "alumniOf": [
+    {
+     "@type": "CollegeOrUniversity",
+     "name": "Washington University in St. Louis"
+    },
+    {
+     "@type": "CollegeOrUniversity",
+     "name": "University of Oregon"
+    }
+   ]
+  }
+ ]
 }
 </script>
 <script type="application/ld+json">
@@ -83,6 +156,7 @@
 }
 </script>
 
+
 <!-- begin Widget Tracker Code -->
 <script>
 (function(w,i,d,g,e,t){w["WidgetTrackerObject"]=g;(w[g]=w[g]||function()
@@ -120,7 +194,7 @@ window.widgetTracker("send", "pageview");
           <a href="/seller-net-sheet/">Seller Net Sheet Calculator</a>
           <a href="/preparing-your-home-for-sale/">Preparing Your Home for Sale</a>
           <a href="/marketing-strategy/">How I Market Your Home</a>
-          <a href="/seller-guide/#s-faq">Seller FAQ</a>
+          <a href="/buy-and-sell-at-the-same-time/">Buy and Sell Together</a><a href="/seller-guide/#s-faq">Seller FAQ</a>
           <a href="/contact/">Contact Gary</a>
         </div>
       </div>
@@ -133,7 +207,7 @@ window.widgetTracker("send", "pageview");
           <a href="/stories/shuai/">Shuai &amp; Linwei's First U.S. Home</a>
         </div>
       </div>
-      <a href="/contact/">Contact</a>
+      <a href="/downsizing/">Downsizing</a><a href="/resources/">Resources</a><a href="/contact/">Contact</a>
       <a class="search" href="https://garyseid.kw.com/search" target="_blank" rel="noopener">Search Homes ↗</a>
     </nav>
     <img class="kw-logo" src="/images/kw-marquee-logo.png" alt="Keller Williams Marquee" width="117" height="36">
@@ -183,6 +257,7 @@ window.widgetTracker("send", "pageview");
     </div>
   </div>
 
+  <div class="band paths-band"><div class="wrap stack" style="gap:14px"><span class="eyebrow">Where would you like to start?</span><h2 style="font-size:clamp(1.5rem,2.6vw,2rem)">Choose the path that fits your plans</h2><div class="paths"><a class="path" href="/buyer-guide/"><b>Buying Your First Home</b><span>The steps, costs and down-payment help, for Missouri and Illinois.</span><em>Learn more →</em></a><a class="path" href="/seller-guide/"><b>Selling Your Home</b><span>Pricing, preparation, costs and a free home value analysis.</span><em>Learn more →</em></a><a class="path lead" href="/downsizing/"><b>Ready to Downsize?</b><span>Move to a smaller, easier-to-maintain home without the scramble.</span><em>Learn more →</em></a><a class="path" href="/buy-and-sell-at-the-same-time/"><b>Buying and Selling at the Same Time</b><span>Time two closings so you do not carry two homes or move twice.</span><em>Learn more →</em></a></div></div></div>
   <div class="band" style="padding-block:clamp(40px,6vw,64px) 0">
     <div class="wrap doors">
       <div class="door dark">

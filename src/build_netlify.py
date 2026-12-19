@@ -1,4 +1,8 @@
-import re, json, html, os, shutil
+import re, json, html, os, shutil, sys
+import content_engine as ce
+
+PREVIEW_DRAFTS = '--preview-drafts' in sys.argv
+SITE = ce.load_content(include_unpublished=PREVIEW_DRAFTS)
 
 SRC = 'template.html'
 OUT = 'netlify/garyseid-site'
@@ -25,10 +29,11 @@ t = t.replace('{{HEADSHOT}}', '/images/gary-seid.jpg').replace('{{LOGO}}', '/ima
 # ---------- pieces ----------
 css = t[t.index('<style>') + 7:t.index('</style>')]
 css = css.replace('/* views */\nmain > section.view[hidden]{display:none}', '')
-css += '\na.contact-links{color:inherit;text-decoration:none}\n.form-ok{font-weight:600}\n'
+css += '\na.contact-links{color:inherit;text-decoration:none}\n.form-ok{font-weight:600}\n' + ce.EXTRA_CSS
 open(OUT + '/styles.css', 'w').write(css.strip() + '\n')
 
-agent_ld = t[t.index('<script type="application/ld+json">'):t.index('</script>') + 9]
+legacy_ld = t[t.index('<script type="application/ld+json">'):t.index('</script>') + 9]
+agent_ld = ce.ld_script(ce.site_entities(legacy_ld))
 header = t[t.index('<header class="site">'):t.index('</header>') + 9]
 footer = t[t.index('<footer class="site">'):t.index('</footer>') + 9]
 footer = footer.replace('<li><a href="#contact" data-view="contact">Contact</a></li>', '<li><a href="#contact" data-view="contact">Contact</a></li><li><a href="/privacy/">Privacy Policy</a></li><li><a href="/terms/">Terms</a></li>')
@@ -104,7 +109,7 @@ form = '''<form class="lead" name="contact" method="POST" action="/thanks/" data
         </div>
         <label for="f-email">Email<input id="f-email" name="email" type="email" autocomplete="email" required></label>
         <div class="two">
-          <label for="f-goal">I'm looking to<select id="f-goal" name="goal"><option>Buy my first home</option><option>Buy a home</option><option>Sell my home</option><option>Buy and sell</option></select></label>
+          <label for="f-goal">I'm looking to<select id="f-goal" name="goal"><option>Buy my first home</option><option>Buy a home</option><option>Sell my home</option><option>Buy and sell</option><option>Downsize</option></select></label>
           <label for="f-state">Where?<select id="f-state" name="state"><option>Missouri</option><option>Illinois</option><option>Not sure yet</option></select></label>
         </div>
         <label for="f-msg">Message<textarea id="f-msg" name="message" rows="4" placeholder="Tell me a little about your plans and timeline."></textarea></label>
@@ -375,12 +380,34 @@ FOLLOW_KINDS = {
  'seller': ('Selling your home?',
             'Get a free written price analysis, net sheet and plan for your sale \u2014 before you commit to anything.',
             'Get my free analysis', '/home-value/', ''),
+ 'downsize': ('Thinking about downsizing?',
+            'Book a free one-on-one consultation: your timeline, your equity, and a plan that avoids moving twice.',
+            'Schedule my free consultation', '/go/downsizing', ' target="_blank" rel="noopener"'),
  'buyer':  ('Buying your first home?',
             'Book a free 30-minute consultation: what you can afford, which programs fit, and your path to keys.',
             'Book my free consultation', BOOKING_F, ' target="_blank" rel="noopener"'),
 }
 FOLLOW_MAP = {'sellers': 'seller', 'home': 'seller', 'about': 'seller', 'netsheet': 'seller', 'prephome': 'seller', 'marketing': 'seller',
               'guide': 'buyer', 'storypaige': 'buyer', 'storyangelina': 'buyer', 'storyshuai': 'buyer', 'mortgagecalc': 'buyer', 'applyloan': 'buyer', 'storiesindex': 'buyer'}
+EXTRA_LD = {}
+# Contextual links added to hand-built pages at build time (template.html stays untouched).
+# (exact old text, new text, live pages the new text links to). Applied only when those pages are published.
+BODY_LINKS = {
+ 'sellers': [
+  ('The <a href="#guide" data-view="guide">Buyer Guide</a> walks through the buying side.</p></details>',
+   'The <a href="#guide" data-view="guide">Buyer Guide</a> walks through the buying side, and <a href="/buy-and-sell-at-the-same-time/">buying and selling at the same time</a> covers how to line up two closings. If the next home is a smaller one, start with the <a href="/downsizing/">downsizing guide</a>.</p></details>',
+   ['/buy-and-sell-at-the-same-time/', '/downsizing/']),
+ ],
+ 'guide': [
+  ('<tr><th scope="row">Contract forms</th><td>St. Louis REALTORS® forms.</td><td>Southwestern Illinois Board of REALTORS® forms.</td></tr>\n          </tbody>\n        </table>\n      </div>',
+   '<tr><th scope="row">Contract forms</th><td>St. Louis REALTORS® forms.</td><td>Southwestern Illinois Board of REALTORS® forms.</td></tr>\n          </tbody>\n        </table>\n      </div>\n      <p class="note" style="font-size:1.02rem">Already own a home? See <a href="/buy-and-sell-at-the-same-time/">how to buy and sell at the same time</a>. Looking at the seller side of these differences? Read <a href="/resources/downsizing-in-missouri-vs-illinois/">downsizing in Missouri vs. Illinois</a>.</p>',
+   ['/buy-and-sell-at-the-same-time/', '/resources/downsizing-in-missouri-vs-illinois/']),
+ ],
+ 'about': [
+  ('Thinking of selling? The ', 'Planning to move to a smaller home? Read my <a href="/downsizing/">downsizing guide</a>. Thinking of selling? The ', ['/downsizing/']),
+ ],
+}
+NOINDEX = {'thanks','404','intake','careernight','examprep','twentyquestions','linksadmin'}
 def follow_for(key):
     kind = FOLLOW_MAP.get(key)
     if not kind:
@@ -423,8 +450,22 @@ document.addEventListener('click',function(e){
 });
 </script>'''
 
+NAV_SELL_EXTRA = '<a href="/buy-and-sell-at-the-same-time/">Buy and Sell Together</a>'
 def nav_for(key):
     h = fix_links(header)
+    live = {r['path'] for r in ce.all_entries(SITE) if not r['preview']}
+    if _rc_groups: live.add('/resources/')
+    if '/buy-and-sell-at-the-same-time/' in live:
+        h = h.replace('<a href="/seller-guide/#s-faq">Seller FAQ</a>', NAV_SELL_EXTRA + '<a href="/seller-guide/#s-faq">Seller FAQ</a>', 1)
+    extra = ''
+    if '/downsizing/' in live:
+        extra += '<a href="/downsizing/">Downsizing</a>'
+    if '/resources/' in live:
+        extra += '<a href="/resources/">Resources</a>'
+    h = h.replace('<a href="/contact/">Contact</a>', extra + '<a href="/contact/">Contact</a>', 1)
+    if key.startswith('ce:'):
+        p = key[3:]
+        h = h.replace(f'<a href="{p}">', f'<a href="{p}" aria-current="page">', 1)
     route = ROUTES.get(key)
     if route:
         h = h.replace(f'<a href="{route}">', f'<a href="{route}" aria-current="page">', 1) if key != 'home' else \
@@ -443,6 +484,38 @@ window.widgetTracker("send", "pageview");
 </script>
 <!-- end Widget Tracker Code -->"""
 
+
+# ---------- content engine pages (see CONTENT-GUIDE.md) ----------
+CTA_HTML = {'buyer': cta_buyer, 'seller': cta_seller, 'move': cta_move}
+CTA_FOLLOW = {'downsize': 'downsize', 'buysell': 'downsize', 'buyer': 'buyer', 'seller': 'seller', 'move': 'seller'}
+BOOK_URL = 'https://bookings.cloud.microsoft/bookwithme/user/70c0e465b2d24efdb39ea8a00f0b844b@blustl.com/meetingtype/LzqghpTURUmyhBXWgDE6LA2?anonymous&amp;ismsaljsauthenabled&amp;ep=mcard'
+ENGINE_META = {}   # path -> (item, ctx, trail) for validation
+_backlinks = ce.build_backlinks(SITE)
+for _p, _it in sorted(SITE['items'].items()):
+    _body, _ctx, _trail = ce.render_item(SITE, _it, _backlinks)
+    _body = ce.expand_tokens(_body, SITE)
+    _kind = _it.fm['cta']
+    _cta = CTA_HTML.get(_kind) or ce.cta_band(_kind, '/go/downsizing')
+    _key = 'ce:' + _p
+    FOLLOW_MAP[_key] = CTA_FOLLOW[_kind]
+    ENGINE_META[_p] = (_it, _ctx, _trail)
+    EXTRA_LD[_key] = ce.ld_script(ce.page_graph(SITE, _it, _ctx, _trail))
+    if _it.preview_only: NOINDEX.add(_key)
+    PAGES.append((_key, _p, _it.fm['title'] + ' | Gary Seid', _it.fm['description'], _body, _cta, False))
+_rc_html, _rc_groups = ce.resource_center(SITE, PREVIEW_DRAFTS)
+if _rc_groups:
+    PAGES.append(('ce:/resources/', '/resources/', 'Resources: Home Buying, Selling & Downsizing in St. Louis | Gary Seid',
+                  'Guides, articles and client stories for St. Louis and Metro East homeowners, organized by what you are trying to solve.',
+                  _rc_html, cta_move, False))
+    FOLLOW_MAP['ce:/resources/'] = 'seller'
+    EXTRA_LD['ce:/resources/'] = ce.ld_script({'@context': 'https://schema.org', '@graph': [
+        {'@type': 'CollectionPage', '@id': BASE + '/resources/#page', 'name': 'Resources', 'url': BASE + '/resources/',
+         'about': {'@id': ce.ID_AGENT}, 'isPartOf': {'@id': ce.ID_ORG}},
+        {'@type': 'BreadcrumbList', '@id': BASE + '/resources/#breadcrumb', 'itemListElement': [
+            {'@type': 'ListItem', 'position': 1, 'name': 'Home', 'item': BASE + '/'},
+            {'@type': 'ListItem', 'position': 2, 'name': 'Resources', 'item': BASE + '/resources/'}]}]})
+
+_LIVE = {r['path'] for r in ce.all_entries(SITE) if not r['preview']}
 for key, path, title, desc, body, cta, faq in PAGES:
     url = BASE + (path if path != '/404.html' else '/')
     head = f'''<!doctype html>
@@ -466,10 +539,27 @@ for key, path, title, desc, body, cta, faq in PAGES:
 <link rel="stylesheet" href="/styles.css">
 {agent_ld}
 {faq_ld(body) if faq else ''}
-{'<meta name="robots" content="noindex">' if key in ('thanks','404','intake','careernight','examprep','twentyquestions','linksadmin') else ''}
+{EXTRA_LD.get(key, '')}
+{'<meta name="robots" content="noindex">' if key in NOINDEX else ''}
 {FUB_PIXEL}
 </head>
 <body>'''
+    if key == 'home':
+        _pw = ce.home_pathways_band(SITE)
+        _mark = '<div class="band" style="padding-block:clamp(40px,6vw,64px) 0">\n    <div class="wrap doors">'
+        if _pw:
+            assert body.count(_mark) == 1
+            body = body.replace(_mark, _pw + '\n  ' + _mark)
+    for _old, _new, _need in BODY_LINKS.get(key, []):
+        if all(n in _LIVE for n in _need):
+            assert body.count(_old) == 1, (key, _old[:60], body.count(_old))
+            body = body.replace(_old, _new)
+    if key == 'storiesindex':
+        _sc = ce.story_cards(SITE)
+        if _sc:
+            _m = '<p class="note">All reviews are quoted word-for-word'
+            assert body.count(_m) == 1
+            body = body.replace(_m, _sc + '\n      ' + _m)
     page = head + '\n' + nav_for(key) + '\n<main>\n' + fix_links(body) + '\n</main>\n' + fix_links(cta) + '\n' + follow_for(key) + fix_links(footer) + '\n' + SCRIPT + '\n</body>\n</html>\n'
     assert '{{' not in page and 'data-view' not in page, key
     assert not re.search(r'href="#(home|about|guide|sellers|contact|buyers)"', page), key
@@ -480,9 +570,13 @@ for key, path, title, desc, body, cta, faq in PAGES:
         open(d + 'index.html', 'w').write(page)
 
 open(OUT + '/robots.txt', 'w').write(f'User-agent: *\nAllow: /\n\nSitemap: {BASE}/sitemap.xml\n')
-urls = ['/', '/about/', '/buyer-guide/', '/seller-guide/', '/home-value/', '/mortgage-calculator/', '/seller-net-sheet/', '/apply-for-a-loan/', '/preparing-your-home-for-sale/', '/marketing-strategy/', '/stories/', '/stories/paige/', '/stories/angelina/', '/stories/shuai/', '/contact/']
+LASTMOD = {}  # per-page overrides for hand-built pages whose content changed (path -> YYYY-MM-DD)
+urls = [(u, LASTMOD.get(u, '2026-10-20')) for u in ['/', '/about/', '/buyer-guide/', '/seller-guide/', '/home-value/', '/mortgage-calculator/', '/seller-net-sheet/', '/apply-for-a-loan/', '/preparing-your-home-for-sale/', '/marketing-strategy/', '/stories/', '/stories/paige/', '/stories/angelina/', '/stories/shuai/', '/contact/']]
+urls += [(p, it.updated) for p, it in sorted(SITE['items'].items()) if not it.preview_only]
+if _rc_groups:
+    urls.append(('/resources/', max(r['updated'] for g in _rc_groups for r in g[3])))
 sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + \
-     ''.join(f'  <url><loc>{BASE}{u}</loc><lastmod>2026-10-20</lastmod></url>\n' for u in urls) + '</urlset>\n'
+     ''.join(f'  <url><loc>{BASE}{u}</loc><lastmod>{d}</lastmod></url>\n' for u, d in urls) + '</urlset>\n'
 open(OUT + '/sitemap.xml', 'w').write(sm)
 # send non-www to www handled in Netlify domain settings; keep a netlify.toml for clean defaults
 open(OUT + '/netlify.toml', 'w').write('[[headers]]\n  for = "/*"\n  [headers.values]\n    X-Content-Type-Options = "nosniff"\n    Referrer-Policy = "strict-origin-when-cross-origin"\n')
@@ -492,6 +586,9 @@ SHORTLINKS = {
     'book':   'https://bookings.cloud.microsoft/bookwithme/user/70c0e465b2d24efdb39ea8a00f0b844b@blustl.com/meetingtype/LzqghpTURUmyhBXWgDE6LA2?anonymous&ismsaljsauthenabled&ep=mcard',
     'review': 'https://g.page/r/Cdhu7P9vpvC1EBM/review',
     'search': 'https://garyseid.kw.com/search',
+    # Free Downsizing Consultation. Points at the existing consultation meeting type until a dedicated
+    # Bookings meeting type exists; change only this URL when it does.
+    'downsizing': 'https://bookings.cloud.microsoft/bookwithme/user/70c0e465b2d24efdb39ea8a00f0b844b@blustl.com/meetingtype/LzqghpTURUmyhBXWgDE6LA2?anonymous&ismsaljsauthenabled&ep=mcard',
 }
 short_rules = '/s/* /.netlify/functions/links 200\n/api/links /.netlify/functions/links 200\n' + ''.join(f'/go/{k} {v} 302\n' for k, v in SHORTLINKS.items())
 
