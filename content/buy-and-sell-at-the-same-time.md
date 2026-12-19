@@ -26,6 +26,7 @@ related:
 sources:
   - title: "CFPB: What is the difference between a home equity loan and a HELOC?"
     url: https://www.consumerfinance.gov/ask-cfpb/what-is-a-home-equity-line-of-credit-heloc-en-247/
+h1_highlight: "at the same time"
 ---
 
 Most people worry about the same three things: ending up with two mortgages, ending up with no home, or having a deal fall apart after they are committed to the other. All three are manageable if the plan is built before you list. If your next home is a smaller one, the [downsizing guide](/downsizing/) covers that side in more detail.

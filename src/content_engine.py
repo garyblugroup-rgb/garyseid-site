@@ -725,6 +725,16 @@ def case_sections(fm, ctx):
     return h
 
 
+def highlight(text, phrases):
+    """Escape a headline and wrap the chosen phrase(s) in the gold .hl span (see COLOR-GUIDE.md)."""
+    out = e(text)
+    if isinstance(phrases, str):
+        phrases = [phrases]
+    for ph in phrases or []:
+        out = out.replace(e(ph), '<span class="hl">%s</span>' % e(ph), 1)
+    return out
+
+
 def render_item(site, it, backlinks):
     fm, ctx = it.fm, RenderCtx(it, site['items'])
     body_html = render_markdown(it.body, ctx)
@@ -734,7 +744,7 @@ def render_item(site, it, backlinks):
     head = '<div class="band guide-head"><div class="wrap stack" style="gap:16px">'
     head += crumbs_html(trail)
     head += '<span class="eyebrow">%s \u00b7 %s</span>' % (e(TYPE_LABEL[it.type]), e(site['cats']['topics'][fm['category']]['title']))
-    head += '<h1 style="font-size:clamp(2.1rem,5vw,3.6rem);max-width:24ch">%s</h1>' % e(fm.get('h1') or fm['title'])
+    head += '<h1 style="font-size:clamp(2.1rem,5vw,3.6rem);max-width:24ch">%s</h1>' % highlight(fm.get('h1') or fm['title'], fm.get('h1_highlight'))
     head += '<p class="lede-dark">%s</p>' % inline(fm['lede'], ctx)
     meta = 'By Gary Seid'
     if fm.get('reviewed'):
@@ -902,7 +912,7 @@ def resource_center(site, include_preview=False):
     groups = group_entries(site, include_preview)
     h = '<section><div class="band guide-head"><div class="wrap stack" style="gap:16px">'
     h += crumbs_html([('Home', '/'), ('Resources', '/resources/')])
-    h += '<span class="eyebrow">Resources</span><h1 style="font-size:clamp(2.1rem,5vw,3.6rem);max-width:22ch">Clear answers for St. Louis and Metro East homeowners</h1>'
+    h += '<span class="eyebrow">Resources</span><h1 style="font-size:clamp(2.1rem,5vw,3.6rem);max-width:22ch">Clear answers for <span class="hl">St. Louis and Metro East</span> homeowners</h1>'
     h += '<p class="lede-dark">Guides, articles and real client stories organized by what you are trying to solve, with Missouri and Illinois differences explained where they matter.</p>'
     h += '</div></div><div class="band"><div class="wrap stack" style="gap:36px">'
     paths = pathways(site)
@@ -1040,6 +1050,10 @@ def cross_validate(site):
         if it.preview_only:
             continue
         fm = it.fm
+        hp = fm.get('h1_highlight')
+        for ph in ([hp] if isinstance(hp, str) else (hp or [])):
+            if ph not in (fm.get('h1') or fm['title']):
+                errs.append('%s: h1_highlight %r is not in the headline' % (p, ph))
         if it.type == 'case-study':
             try:
                 par = resolve_ref(site, fm.get('parent'))

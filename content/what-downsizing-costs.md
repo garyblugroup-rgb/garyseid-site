@@ -16,6 +16,7 @@ related:
   - downsizing
   - using-home-equity-when-you-downsize
   - downsizing-in-missouri-vs-illinois
+h1_highlight: "Downsizing Costs"
 ---
 
 ## Costs of selling your home

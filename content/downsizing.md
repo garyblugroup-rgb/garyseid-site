@@ -32,6 +32,7 @@ sources:
     url: https://www.irs.gov/taxtopics/tc701
   - title: "CFPB: What is the difference between a home equity loan and a HELOC?"
     url: https://www.consumerfinance.gov/ask-cfpb/what-is-a-home-equity-line-of-credit-heloc-en-247/
+h1_highlight: "Greater St. Louis"
 ---
 
 ::: cta
