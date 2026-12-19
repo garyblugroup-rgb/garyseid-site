@@ -43,7 +43,7 @@ These are worded as practice, not law. Gary should read each once.
 
 | # | Wording | Status |
 |---|---|---|
-| 24 | A rent-back is negotiated in the contract; buyers are more likely to agree when the rest of the offer is strong. | Practice. Gary to confirm. |
+| 24 | Rent-backs are uncommon and risky; damage after closing can exceed a deposit; plan temporary housing first. (Replaces "buyers are more likely to agree.") | Practice. Confirmed by Gary 2026-12-19. |
 | 25 | Sellers often prefer offers without a home-sale contingency. | Practice. Gary to confirm. |
 | 26 | Closings here are handled by title companies; "In my transactions, attorneys are not customary." | Practice. Consistent with Gary's stated experience. |
 | 27 | Contract forms: St. Louis REALTORS (MO), Southwestern Illinois Board of REALTORS (IL). | Practice, matches his forms. |

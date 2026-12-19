@@ -59,7 +59,7 @@ If two or three of these describe you, a planning conversation is worth having e
 
 | Path | How it works | Main tradeoff |
 |---|---|---|
-| Sell first | List and close, then buy with the proceeds in hand. | You need a place to live in between, unless you negotiate time after closing. |
+| Sell first | List and close, then buy with the proceeds in hand. | You need a place to live in between, such as a rental or family. Time after closing is possible but uncommon and risky. |
 | Buy first | Buy the next home, then sell your current one. | You may carry two housing payments, and a lender must approve you for both. |
 | Same timeline | Line up both contracts so the closings are on the same day or a few days apart. | Takes coordination, and works best when both are planned before you list. |
 
@@ -69,8 +69,8 @@ Before anything else, ask a lender whether you could qualify for a new loan whil
 
 **Plan the sale, the purchase and the closing dates as one project before you list.** People move twice when the house sells faster than the next one is ready. Three tools prevent it:
 
-1. **Time after closing.** Negotiate a later possession date, often called a rent-back, so you stay in the home for an agreed period after the sale closes.
-2. **A contract written around your timeline.** Closing and possession dates are negotiable terms. Buyers are more willing to agree when the rest of the offer is strong.
+1. **A plan for the gap.** Line up a short-term rental or a stay with family for the days between closings. Staying in the home after closing (a rent-back) is possible but uncommon and risky, so it is a last resort.
+2. **A contract written around your timeline.** Closing and possession dates are negotiable terms, so set them before you list.
 3. **A search that starts before you list.** Knowing what you want, and what is actually available in your target neighborhoods, shortens the gap.
 
 ## How can I use the equity in my current home?
@@ -121,7 +121,7 @@ Costs can offset some of this: closing costs, moving costs, and association fees
 
 **Treat closing and possession as two separate dates, and decide both before you sign anything.** Closing is when ownership transfers. Possession is when you hand over the keys, and it normally happens at closing unless the contract says otherwise.
 
-To fit two moves together, you can close on both homes the same day, close on your sale first and ask for a few days or weeks of possession afterward, or buy with a later closing than your sale. Title companies handle closings in this market, and I coordinate the dates among the title companies, the lender and both sets of agents. Put any rent-back in writing: the daily charge, the deposit, and who is responsible for insurance, utilities and the condition of the home.
+To fit two moves together, you can close on both homes the same day, close on your sale first and arrange a short stay elsewhere, or buy with a later closing than your sale. Title companies handle closings in this market, and I coordinate the dates among the title companies, the lender and both sets of agents. If a rent-back is ever used, put it in writing: the daily charge, the deposit, and who is responsible for insurance, utilities and the condition of the home. Remember that damage after closing can cost more than a deposit covers.
 
 ## What are the differences between downsizing in Missouri and Illinois?
 
@@ -131,7 +131,7 @@ To fit two moves together, you can close on both homes the same day, close on yo
 
 **You still have good options, and having sale proceeds in hand can make you a stronger buyer.** If your home sells first, you can:
 
-- Ask for possession after closing so you stay put while you search.
+- Arrange a rental or a stay with family while you search. A rent-back is uncommon and risky, so it is not a plan to count on.
 - Make offers without a home-sale contingency, which sellers favor.
 - Arrange a short-term rental or temporary stay, and store belongings in the meantime.
 

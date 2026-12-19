@@ -9,7 +9,7 @@ order: 1
 h1: Buying and selling a home at the same time in St. Louis
 description: How to time two closings, decide whether to buy or sell first, and avoid carrying two homes or moving twice, in Missouri and the Metro East.
 lede: Selling the home you have and buying the next one are two deals on one calendar, and each depends on the other. This is how to line them up and what to do if one slips.
-summary: Decide the order based on your lender's answer and your tolerance for risk, then write both contracts around one timeline. Sell first with time after closing, buy first with enough cash flow for two payments, or close both on the same day.
+summary: Decide the order based on your lender's answer and your tolerance for risk, then write both contracts around one timeline. Close both on the same day, sell first and plan a temporary place to stay, or buy first with enough cash flow for two payments.
 published: 2026-12-19
 reviewed: 2026-12-19
 cta: buysell
@@ -49,14 +49,16 @@ Start with the lender. Ask what you can borrow for the next home while you still
 Ways to line the dates up:
 
 1. **Close both homes on the same day.** You sell in the morning and buy in the afternoon, with the same or neighboring title companies. This needs both buyers and sellers to agree on a date.
-2. **Sell first, with time after closing.** You close on your sale, receive the proceeds, and stay in the home for an agreed period while you finish your purchase.
+2. **Sell first, with a temporary place to stay.** You close on your sale, receive the proceeds, and move into a rental, family or short-term housing while you finish your purchase. Staying in the home after closing is possible but uncommon, and it carries risk (see the rent-back section below).
 3. **Buy first, then sell.** You close on the new home, move at your own pace and list the old home afterward, as long as you can carry both.
 
 Title companies handle closings in this market. I coordinate dates among the title companies, your lender and the other agents so no one is working from different assumptions.
 
-## What is a rent-back and how does it work?
+## What is a rent-back, and is it a good idea?
 
-**A rent-back is an agreement for you to stay in the home after it closes, for a set number of days, in exchange for a daily charge.** It is negotiated in the sale contract, and buyers are more likely to agree when the rest of the offer is attractive and the dates are short and clear.
+**A rent-back is an agreement for you to stay in the home after it closes, for a set number of days, in exchange for a daily charge. It is uncommon and carries real risk, so treat it as a last resort, not a plan A.** It is negotiated in the sale contract, and many buyers decline.
+
+The risk is that the buyer owns the home while you live in it. The final walk-through before closing confirms the condition at closing, but not what happens afterward. If something is damaged during your stay, the cost can be more than any deposit covers. Plan a temporary place to stay first, and consider a rent-back only for a short, clearly defined gap.
 
 Put these points in writing: the exact possession date, the daily amount, the deposit, who pays utilities, who carries insurance, and what condition the home should be left in. Your lender and the buyer's lender may also need to approve.
 
@@ -70,7 +72,7 @@ Put these points in writing: the exact possession date, the daily amount, the de
 
 - **Financing and inspection deadlines.** These let a purchase end without penalty under the contract's terms if the loan or the inspection does not work out. Know the dates.
 - **A home-sale contingency on your purchase.** It makes the purchase depend on your sale. Sellers often prefer offers without one, and some contracts let the seller keep marketing the home, so ask how it would work in your contract.
-- **Extra time after closing on your sale.** If your buyer's closing moves, your own plan has more room.
+- **Backup housing.** If your buyer's closing moves, or a closing slips, you have somewhere to stay while the dates sort out.
 - **A backup place to stay.** Know in advance who you could stay with or what short-term housing you could use, so a delay is an inconvenience and not a crisis.
 
 Contract forms and rules differ between Missouri (St. Louis REALTORS forms) and Illinois (Southwestern Illinois Board of REALTORS forms), so read the actual terms for the home you are buying.
