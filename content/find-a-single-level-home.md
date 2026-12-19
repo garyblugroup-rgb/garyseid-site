@@ -15,6 +15,7 @@ about: [Single-level homes, Ranch homes, Villas, Condominiums]
 related:
   - downsizing
   - what-downsizing-costs
+h1_highlight: "Single-Level Home"
 ---
 
 ## What counts as single-level?

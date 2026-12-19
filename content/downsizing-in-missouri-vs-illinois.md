@@ -17,6 +17,9 @@ related:
   - downsizing
   - what-downsizing-costs
   - buy-and-sell-at-the-same-time
+h1_highlight:
+  - Missouri
+  - Illinois
 ---
 
 ## How do the two sides compare?

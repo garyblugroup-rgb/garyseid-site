@@ -21,6 +21,7 @@ sources:
     url: https://www.consumerfinance.gov/ask-cfpb/what-is-a-home-equity-line-of-credit-heloc-en-247/
   - title: "IRS Topic No. 701, Sale of your home"
     url: https://www.irs.gov/taxtopics/tc701
+h1_highlight: "Home Equity"
 ---
 
 ## What is home equity?
