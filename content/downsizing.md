@@ -9,8 +9,8 @@ order: 1
 h1: Downsizing your home in Greater St. Louis: a complete guide
 description: Plain answers to the 12 questions homeowners ask before downsizing in St. Louis and the Metro East, from timing to taxes to avoiding two moves.
 eyebrow: Downsizing guide
-lede: You do not have to rush, move twice or guess at the numbers. Here are straight answers to the questions homeowners ask most, for Missouri and Illinois.
-summary: Downsize when your home no longer fits how you live or what you want to spend. Plan the sale, your next home and the closing dates together, using your equity as a tool, so you move once. A free consultation turns this into a plan for your situation.
+lede: Leaving a home you have lived in for years is a financial decision and a personal one. This guide covers both, with St. Louis and Metro East specifics.
+summary: Downsize when your home costs more in money, time or effort than it gives back. Plan the sale, the next home and the closing dates as one project, and decide possession before you list, so you move once. Missouri and Illinois differ on taxes and paperwork.
 published: 2026-12-19
 reviewed: 2026-12-19
 cta: downsize
@@ -39,51 +39,53 @@ Schedule Your Free Downsizing Consultation | /go/downsizing
 Call or text 314-494-6038 | tel:+13144946038
 :::
 
+If you have lived in your home for a long time, a move raises two kinds of questions. Some are practical: what will it net, which comes first, how do the dates fit. Some are harder to put a number on: what to do with thirty years of belongings, whether the next place will feel like home, and the worry of being without a place to live for a few weeks. This guide takes both seriously. Each section opens with the short answer, then gives the detail.
+
 ## How do I know when it is time to downsize?
 
-**It is time when the home you have costs more in money, time or effort than it gives back.** There is no single number or age that decides it. These are the situations that usually prompt the move:
+**It is time when the home costs you more in money, time or effort than it gives back.** No age or number decides it. These are the signs that usually prompt a move:
 
-- Rooms that sit unused, or a yard and systems that take more upkeep than you want to give them.
+- Rooms that sit unused, or a yard and systems that take more upkeep than you want to give.
 - Stairs, a bathroom or a layout that no longer works day to day.
-- Monthly costs (taxes, utilities, insurance, repairs) that are high for the space you use.
+- Monthly costs (taxes, utilities, insurance, repairs) that are high for the space you actually use.
 - Equity you would like to put to work, or a different location you would rather live in.
-- A change in household, work or plans that makes your current home the wrong fit.
+- A change in household, work or plans that makes this home the wrong fit.
 
-If two or three of these describe you, a planning conversation is worth having even if you are not ready to list. Planning early gives you choices about timing that you lose when a move is forced.
+If two or three of these describe you, a planning conversation is worth having even if you are a year or more from listing. Early planning lets you choose your timing. A forced move does not.
 
 ## Should I buy my next home before selling my current home?
 
-**Often you can do either, and the right order depends on your finances and how much risk you want to carry.** The three common paths trade certainty for flexibility:
+**Often you can do either. The right order depends on what a lender will approve and how much overlap you can afford.** The three common paths trade certainty for flexibility:
 
 | Path | How it works | Main tradeoff |
 |---|---|---|
-| Sell first | List and close, then buy with the proceeds in hand. | You need somewhere to live in between, unless you negotiate time after closing (see the closing-dates question below). |
+| Sell first | List and close, then buy with the proceeds in hand. | You need a place to live in between, unless you negotiate time after closing. |
 | Buy first | Buy the next home, then sell your current one. | You may carry two housing payments, and a lender must approve you for both. |
-| Same timeline | Line up both contracts so the closings are on the same day or days apart. | Takes coordination, and works best when both sides are planned before you list. |
+| Same timeline | Line up both contracts so the closings are on the same day or a few days apart. | Takes coordination, and works best when both are planned before you list. |
 
-Ask a lender early whether you can qualify for a new loan while still owning your current home. That answer alone often decides the order. My full walk-through is in the [guide to buying and selling at the same time](/buy-and-sell-at-the-same-time/).
+Before anything else, ask a lender whether you could qualify for a new loan while still owning your current home. That one answer often decides the order. For the full walk-through, including what to do if a closing slips, read [buying and selling at the same time](/buy-and-sell-at-the-same-time/).
 
 ## How can I avoid moving twice?
 
-**Plan the sale, the purchase and the closing dates as one project before you list.** Moving twice usually happens when the house sells quickly and the next home is not ready. Three tools prevent it:
+**Plan the sale, the purchase and the closing dates as one project before you list.** People move twice when the house sells faster than the next one is ready. Three tools prevent it:
 
-1. **Time after closing.** Negotiate a later possession date, sometimes called a rent-back, so you stay in the home for an agreed period after the sale closes.
-2. **A contract written around your timeline.** Terms such as closing date and possession are negotiable. Buyers often accept them when the rest of the offer is strong.
-3. **A search that starts before you list.** Knowing what you want, and what is available, shortens the gap.
+1. **Time after closing.** Negotiate a later possession date, often called a rent-back, so you stay in the home for an agreed period after the sale closes.
+2. **A contract written around your timeline.** Closing and possession dates are negotiable terms. Buyers are more willing to agree when the rest of the offer is strong.
+3. **A search that starts before you list.** Knowing what you want, and what is actually available in your target neighborhoods, shortens the gap.
 
 ## How can I use the equity in my current home?
 
-**Your equity is the difference between what the home would sell for and what you owe, and downsizing is one of the most direct ways to turn it into cash.** After the sale and closing costs, the remainder can fund a smaller purchase, reduce or eliminate a mortgage, or go toward savings.
+**Your equity is what the home would sell for minus what you owe, and selling is the most direct way to turn it into cash.** After the sale and closing costs, what is left can fund a smaller purchase, reduce or eliminate a mortgage, or go to savings. Ask for a written net estimate so you plan with the amount you would actually receive, not the sale price.
 
-If you need money before you sell, such as for a down payment on the next home, some homeowners borrow against the home. The Consumer Financial Protection Bureau explains that a home equity loan is a specific amount borrowed, while a home equity line of credit (HELOC) lets you borrow repeatedly up to a limit, usually at an adjustable rate. Both put your home up as collateral. I cover the options in [using your home equity when you downsize](/resources/using-home-equity-when-you-downsize/).
+If you need money before you sell, such as for a down payment, some homeowners borrow against the home. The Consumer Financial Protection Bureau explains that a home equity loan is a specific amount borrowed, while a home equity line of credit (HELOC) lets you borrow repeatedly up to a limit, usually at an adjustable rate. Both use your home as collateral. The tradeoffs are in [using your home equity when you downsize](/resources/using-home-equity-when-you-downsize/).
 
 ## How can I find a single-level home in my neighborhood?
 
-**Search by features, not just by the word "ranch," and set up alerts so you see new listings early.** Single-level living can mean a ranch, a villa, a condo or a townhome with the main rooms on one floor. I can set up a search tailored to your area, and I look at layouts, entries and bathrooms, not only photos and listing descriptions. See [how to find a single-level home](/resources/find-a-single-level-home/) for what to check.
+**Search by layout rather than the word "ranch," and set up alerts so you see new listings early.** Single-level living can mean a ranch, a villa, a condo or a townhome with the main rooms on one floor, and listings describe layouts loosely. Tell me the streets or subdivisions you want to stay near and I will watch for new listings there, then check the entries, bathrooms and doorways in person. What to check is in [how to find a single-level home](/resources/find-a-single-level-home/).
 
 ## Should I consider a ranch, villa or condominium?
 
-**Each trades space, upkeep and cost differently, so choose by how you want to spend your time.**
+**Choose by how you want to spend your time, since each trades space, upkeep and cost differently.**
 
 | Type | What you take care of | Watch for |
 |---|---|---|
@@ -91,38 +93,39 @@ If you need money before you sell, such as for a down payment on the next home, 
 | Villa or patio home | Often less, because many communities handle exterior and lawn care | Monthly association fees and community rules |
 | Condominium | The inside of your unit | Association fees, special assessments, reserves and rental restrictions |
 
-Read the association's documents before you commit to a villa or condo. What the fee covers differs from one community to the next.
+Read the association's documents before you make an offer on a villa or condo. What the monthly fee covers differs from one community to the next.
 
 ## How do I prepare my longtime home for sale?
 
-**Start with the work that affects price and timing: repairs, decluttering and the permits your municipality requires.** A home lived in for many years often has decades of belongings, so give yourself time to sort, donate and pack in stages rather than all at once.
+**Start with the work that affects price and timing: repairs, clearing out, and the permits your municipality requires.** A home lived in for many years holds a lot of belongings, so give yourself months, not weeks, and work room by room.
 
-- Fix what an inspector will flag, and gather records of major updates.
-- Clear and clean so buyers can see the space. A free walk-through with me shows which projects are worth doing.
+- Begin with the spaces you use least: the basement, attic, garage and spare rooms. Sort into keep, give to family, donate and sell.
+- Ask family members now what they want, so it does not become a last-minute decision.
+- Fix what an inspector is likely to flag, and gather records of major updates and warranties.
 - Start any required occupancy permit early. Most municipalities require one, and in St. Louis County the inspection can take four to six weeks to schedule.
 - Illinois sellers must give a Residential Real Property Disclosure Report, and homes built before 1978 need a lead-based paint disclosure in both states.
 
-My longer checklist is in [preparing your home for sale](/preparing-your-home-for-sale/).
+A walk-through before you spend money shows which projects are worth doing. My longer checklist is in [preparing your home for sale](/preparing-your-home-for-sale/), and the [seller guide](/seller-guide/) explains pricing and the selling process.
 
 ## What are the potential financial benefits of downsizing?
 
-**A smaller home may lower several ongoing costs and free equity, but it is not automatic.** Possible benefits include:
+**A smaller home may lower several ongoing costs and free up equity, but the savings are not automatic.** Possible benefits include:
 
 - Less to heat, cool, insure and maintain.
-- Cash from the sale to reduce debt, build savings or pay for a purchase without a large loan.
+- Cash from the sale to pay down debt, build savings or buy without a large loan.
 - Under federal tax law, a homeowner who sells a main home can generally exclude up to $250,000 of gain from income, or up to $500,000 on most joint returns, if the ownership and use tests are met. The IRS requires that you owned and lived in the home as your main home for at least two of the five years before the sale, and generally have not used the exclusion on another home sold in the prior two years.
 
-Costs can offset some of this: closing costs, moving costs, and association fees in a villa or condo. See [what downsizing costs](/resources/what-downsizing-costs/) for the full list. This is general information, not tax advice, so confirm your situation with a tax professional.
+Costs can offset some of this: closing costs, moving costs, and association fees in a villa or condo. [What downsizing costs](/resources/what-downsizing-costs/) lists them all, and the [seller net sheet calculator](/seller-net-sheet/) estimates your proceeds. This is general information, not tax advice. Confirm your situation with a tax professional.
 
 ## How can I coordinate closing dates and possession?
 
 **Treat closing and possession as two separate dates, and decide both before you sign anything.** Closing is when ownership transfers. Possession is when you hand over the keys, and it normally happens at closing unless the contract says otherwise.
 
-To fit two moves together, your options include closing on both homes the same day, closing on your sale first and asking for a few days or weeks of possession afterward, or buying with a later closing than your sale. Title companies handle the closings in this market, and I coordinate the dates between the title companies, the lender and both sets of agents. Put any rent-back agreement in writing, including the daily charge, deposit and who is responsible for insurance and utilities.
+To fit two moves together, you can close on both homes the same day, close on your sale first and ask for a few days or weeks of possession afterward, or buy with a later closing than your sale. Title companies handle closings in this market, and I coordinate the dates among the title companies, the lender and both sets of agents. Put any rent-back in writing: the daily charge, the deposit, and who is responsible for insurance, utilities and the condition of the home.
 
 ## What are the differences between downsizing in Missouri and Illinois?
 
-**The process is similar, but taxes, disclosures and closing details differ, and they can change which side of the river makes sense for you.** For example, Illinois charges a transfer tax on a sale that Missouri does not, Illinois requires a seller disclosure form that Missouri does not, and the two states bill property tax and treat vehicles differently. I am licensed in both states, so I can compare them for your situation. The side-by-side is in [downsizing in Missouri vs. Illinois](/resources/downsizing-in-missouri-vs-illinois/).
+**The process is similar, but taxes, disclosures and closing details differ, and they can change which side of the river makes sense for you.** Illinois charges a transfer tax on a sale that Missouri does not, and Illinois requires a seller disclosure report that Missouri does not. The two states also differ on property tax and on vehicle tax. Because I am licensed in both, I can compare specific homes on each side. The side-by-side is in [downsizing in Missouri vs. Illinois](/resources/downsizing-in-missouri-vs-illinois/), and the [buyer guide](/buyer-guide/) covers the buying side of these differences.
 
 ## What happens if I sell before finding my next home?
 
@@ -132,23 +135,34 @@ To fit two moves together, your options include closing on both homes the same d
 - Make offers without a home-sale contingency, which sellers favor.
 - Arrange a short-term rental or temporary stay, and store belongings in the meantime.
 
-The risk is the gap itself, so we build the plan before you list rather than after you have an offer.
+The risk is the gap itself, so build the plan before you list rather than after an offer arrives.
 
 ## How do I develop a personalized downsizing plan?
 
-**Start with a conversation about what you want your next home and monthly costs to look like, then work backward.** A typical plan has five parts:
+**Start with what you want your next home and monthly costs to look like, then work backward.** A workable plan has five parts:
 
-1. **Goals.** Where you want to live, what the home needs to have, and what you want to spend.
-2. **Numbers.** A home value estimate, your payoff, estimated closing costs and what you would net.
+1. **Goals.** Where you want to live, what the home needs, and what you want to spend each month.
+2. **Numbers.** A home value estimate, your loan payoff, estimated closing costs and what you would net.
 3. **Financing.** A lender's answer on whether and how you can buy before or after selling.
 4. **Timeline.** Target dates for listing, closing and possession, with a backup if the plan slips.
-5. **Preparation.** What to repair, clear and pack, in what order.
+5. **Preparation.** What to repair, clear and pack, and in what order.
 
-The free consultation covers all five at no cost or obligation.
+You can start this week without talking to anyone. Pull your latest mortgage statement, write down the five things the next home must have, and walk through your house room by room, marking what you would not move. Those three pieces make any planning conversation faster.
+
+## What to expect in a free downsizing consultation
+
+**The consultation is a conversation about your situation, not a sales presentation.** Here is what it covers:
+
+::: expect
+:::
+
+## Why plan a move like this with me
+
+**I work on both sides of the river, and I am comfortable with the numbers.** I am licensed in Missouri and Illinois, so I can compare homes, taxes and closing requirements across the Metro East and St. Louis City and County. I close 40 to 50 homes a year. Before real estate I ran an income tax preparation practice and an IT consulting business, and I explain costs and net proceeds line by line. I am not your tax or financial advisor, and I will say when a question belongs with one. Where something depends on your finances, I will tell you what to ask your lender or tax professional.
 
 ::: faq
 Q: Does the downsizing consultation cost anything?
-A: No. The consultation is free, and there is no obligation to list your home.
+A: No. It is free, with no obligation to list your home.
 Q: Do I have to be ready to sell to talk with you?
 A: No. Many homeowners start a year or more ahead so they can choose their timing.
 Q: Do you work in both Missouri and Illinois?

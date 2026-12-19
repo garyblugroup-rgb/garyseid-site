@@ -390,6 +390,23 @@ FOLLOW_KINDS = {
 FOLLOW_MAP = {'sellers': 'seller', 'home': 'seller', 'about': 'seller', 'netsheet': 'seller', 'prephome': 'seller', 'marketing': 'seller',
               'guide': 'buyer', 'storypaige': 'buyer', 'storyangelina': 'buyer', 'storyshuai': 'buyer', 'mortgagecalc': 'buyer', 'applyloan': 'buyer', 'storiesindex': 'buyer'}
 EXTRA_LD = {}
+# Contextual links added to hand-built pages at build time (template.html stays untouched).
+# (exact old text, new text, live pages the new text links to). Applied only when those pages are published.
+BODY_LINKS = {
+ 'sellers': [
+  ('The <a href="#guide" data-view="guide">Buyer Guide</a> walks through the buying side.</p></details>',
+   'The <a href="#guide" data-view="guide">Buyer Guide</a> walks through the buying side, and <a href="/buy-and-sell-at-the-same-time/">buying and selling at the same time</a> covers how to line up two closings. If the next home is a smaller one, start with the <a href="/downsizing/">downsizing guide</a>.</p></details>',
+   ['/buy-and-sell-at-the-same-time/', '/downsizing/']),
+ ],
+ 'guide': [
+  ('<tr><th scope="row">Contract forms</th><td>St. Louis REALTORS® forms.</td><td>Southwestern Illinois Board of REALTORS® forms.</td></tr>\n          </tbody>\n        </table>\n      </div>',
+   '<tr><th scope="row">Contract forms</th><td>St. Louis REALTORS® forms.</td><td>Southwestern Illinois Board of REALTORS® forms.</td></tr>\n          </tbody>\n        </table>\n      </div>\n      <p class="note" style="font-size:1.02rem">Already own a home? See <a href="/buy-and-sell-at-the-same-time/">how to buy and sell at the same time</a>. Looking at the seller side of these differences? Read <a href="/resources/downsizing-in-missouri-vs-illinois/">downsizing in Missouri vs. Illinois</a>.</p>',
+   ['/buy-and-sell-at-the-same-time/', '/resources/downsizing-in-missouri-vs-illinois/']),
+ ],
+ 'about': [
+  ('Thinking of selling? The ', 'Planning to move to a smaller home? Read my <a href="/downsizing/">downsizing guide</a>. Thinking of selling? The ', ['/downsizing/']),
+ ],
+}
 NOINDEX = {'thanks','404','intake','careernight','examprep','twentyquestions','linksadmin'}
 def follow_for(key):
     kind = FOLLOW_MAP.get(key)
@@ -498,6 +515,7 @@ if _rc_groups:
             {'@type': 'ListItem', 'position': 1, 'name': 'Home', 'item': BASE + '/'},
             {'@type': 'ListItem', 'position': 2, 'name': 'Resources', 'item': BASE + '/resources/'}]}]})
 
+_LIVE = {r['path'] for r in ce.all_entries(SITE) if not r['preview']}
 for key, path, title, desc, body, cta, faq in PAGES:
     url = BASE + (path if path != '/404.html' else '/')
     head = f'''<!doctype html>
@@ -532,6 +550,16 @@ for key, path, title, desc, body, cta, faq in PAGES:
         if _pw:
             assert body.count(_mark) == 1
             body = body.replace(_mark, _pw + '\n  ' + _mark)
+    for _old, _new, _need in BODY_LINKS.get(key, []):
+        if all(n in _LIVE for n in _need):
+            assert body.count(_old) == 1, (key, _old[:60], body.count(_old))
+            body = body.replace(_old, _new)
+    if key == 'storiesindex':
+        _sc = ce.story_cards(SITE)
+        if _sc:
+            _m = '<p class="note">All reviews are quoted word-for-word'
+            assert body.count(_m) == 1
+            body = body.replace(_m, _sc + '\n      ' + _m)
     page = head + '\n' + nav_for(key) + '\n<main>\n' + fix_links(body) + '\n</main>\n' + fix_links(cta) + '\n' + follow_for(key) + fix_links(footer) + '\n' + SCRIPT + '\n</body>\n</html>\n'
     assert '{{' not in page and 'data-view' not in page, key
     assert not re.search(r'href="#(home|about|guide|sellers|contact|buyers)"', page), key

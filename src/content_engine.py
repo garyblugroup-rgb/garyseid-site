@@ -290,6 +290,16 @@ def _table(lines, ctx):
     return h + '</tbody></table></div>'
 
 
+EXPECT_HTML = ('<ul class="expect">'
+    '<li><strong>Your current housing situation.</strong> How you live in the home now, what is working, what is not, and what keeping it costs you in money, time and effort.</li>'
+    '<li><strong>Your goals and priorities.</strong> What matters most in the next home, such as location, one-floor living, monthly cost or cash from your equity, and what you are willing to trade for it.</li>'
+    '<li><strong>Buying and selling strategies.</strong> The realistic ways to sequence the sale and the purchase for your situation, with the tradeoffs of each.</li>'
+    '<li><strong>Timing and coordination.</strong> How closing dates and possession could fit together, and what could throw them off.</li>'
+    '<li><strong>Possible next steps.</strong> What you could do this month, this season or next year, including the option of doing nothing yet.</li>'
+    '</ul>'
+    '<p>It is an educational, no-obligation conversation. You do not have to list your home, sign anything or commit to working with me, and you are welcome to bring questions about the numbers.</p>')
+
+
 def _directive(name, arg, lines, ctx):
     if name == 'faq':
         pairs, q, a = [], None, []
@@ -338,6 +348,8 @@ def _directive(name, arg, lines, ctx):
             else:
                 btns.append('<a class="%s" href="%s" target="_blank" rel="noopener">%s</a>' % (cls, html.escape(url), html.escape(label)))
         return '<div class="row">%s</div>' % ''.join(btns)
+    if name == 'expect':
+        return EXPECT_HTML
     if name == 'case':
         return '{{case:%s}}' % arg.strip()
     raise ContentError('Unknown directive ":::%s"' % name)
@@ -738,13 +750,19 @@ def render_item(site, it, backlinks):
     if wb:
         main += ('<div class="callout webinar"><strong>%s</strong><p>%s</p><p><a class="btn dark" href="%s" target="_blank" rel="noopener">Register \u2197</a></p></div>'
                  % (e(wb['title']), e(wb['when']), e(wb['url'])))
-    else:
-        main += '<!-- webinar-slot: set front matter "webinar: {title, when, url}" when a real session exists -->'
     srcs = fm_list('sources')
     if srcs:
         main += '<div class="stack" style="gap:8px"><h2 id="sources">Sources</h2><ul class="sources">%s</ul>' % ''.join(
             '<li><a href="%s" target="_blank" rel="noopener">%s</a></li>' % (e(s['url']), e(s['title'])) for s in srcs)
         main += '<p class="note">General information, not legal, tax or financial advice. Confirm specifics with a licensed professional.</p></div>'
+    if it.type != 'case-study':
+        ex = [c for c in site['items'].values() if c.type == 'case-study' and not c.preview_only
+              and it.path in [resolve_ref(site, r) for r in (c.fm.get('related') or [])]]
+        if ex:
+            main += '<div class="stack" style="gap:12px"><h2 id="client-examples">Client examples</h2>%s</div>' % ''.join(
+                '<div class="callout"><strong>%s</strong><p><b>Goal:</b> %s</p><p><b>Result:</b> %s</p><p><a href="%s">Read the full story</a></p></div>' % (
+                    e(c.fm['client']), e(c.fm['objective']).replace('\n', ' '), e(c.fm['outcome']).replace('\n', ' '), e(c.path))
+                for c in ex if c.fm.get('standalone', True) is not False)
     # related (explicit) + backlinks (the reverse of someone else's explicit link)
     rel = []
     for r in fm_list('related'):
@@ -903,6 +921,16 @@ def pathways(site):
             ' lead' if p == '/downsizing/' else '', p, t, d) for p, t, d in cards)
 
 
+def story_cards(site):
+    cs = [c for c in site['items'].values() if c.type == 'case-study' and not c.preview_only and c.fm.get('standalone', True) is not False]
+    if not cs:
+        return ''
+    cs.sort(key=lambda c: c.published, reverse=True)
+    cards = ''.join('<div class="door"><span class="eyebrow">%s</span><h2 style="font-size:1.3rem">%s</h2><p>%s</p><div class="row"><a class="btn dark" href="%s">Read the story</a></div></div>'
+                    % (e(c.fm['client']), e(c.fm['title']), e(c.fm['description']), e(c.path)) for c in cs)
+    return '<h2 style="font-size:1.6rem">More client stories</h2><div class="doors">%s</div>' % cards
+
+
 def home_pathways_band(site):
     p = pathways(site)
     if not p:
@@ -911,17 +939,23 @@ def home_pathways_band(site):
             '<h2 style="font-size:clamp(1.5rem,2.6vw,2rem)">Choose the path that fits your plans</h2>%s</div></div>' % p)
 
 
+EXPECT_LINKS = {'downsize': '/downsizing/#what-to-expect-in-a-free-downsizing-consultation',
+                'buysell': '/buy-and-sell-at-the-same-time/#what-to-expect-in-a-free-timing-consultation'}
+
+
 def cta_band(kind, dedicated_href):
     if kind == 'downsize':
         return ('<div class="cta band"><div class="wrap"><div><h2>Ready to talk about downsizing?</h2>'
-                '<p>One free conversation about your timeline, your equity and the kind of home you want next.</p></div>'
+                '<p>A free, no-obligation conversation about your timeline, your equity and the home you want next. '
+                '<a href="%s" style="color:inherit">See what to expect</a>.</p></div>'
                 '<div class="row"><a class="btn primary" href="%s" target="_blank" rel="noopener">Schedule Your Free Downsizing Consultation \u2197</a>'
-                '<a class="btn ghost" href="%s">Call or text 314-494-6038</a></div></div></div>' % (dedicated_href, PHONE_HREF))
+                '<a class="btn ghost" href="%s">Call or text 314-494-6038</a></div></div></div>' % (EXPECT_LINKS['downsize'], dedicated_href, PHONE_HREF))
     if kind == 'buysell':
         return ('<div class="cta band"><div class="wrap"><div><h2>Selling and buying on one timeline?</h2>'
-                '<p>Let\'s map the dates before you list, so the two closings fit together.</p></div>'
+                '<p>A free, no-obligation call to map the order and dates before you list. '
+                '<a href="%s" style="color:inherit">See what to expect</a>.</p></div>'
                 '<div class="row"><a class="btn primary" href="%s" target="_blank" rel="noopener">Book a free timing-plan call \u2197</a>'
-                '<a class="btn ghost" href="%s">Call or text 314-494-6038</a></div></div></div>' % (dedicated_href, PHONE_HREF))
+                '<a class="btn ghost" href="%s">Call or text 314-494-6038</a></div></div></div>' % (EXPECT_LINKS['buysell'], dedicated_href, PHONE_HREF))
     return None  # buyer / seller / move reuse the existing bands in build_netlify.py
 
 
@@ -940,6 +974,7 @@ ol.plain{margin:0;padding-left:22px;display:grid;gap:6px}
 .prose ul{margin:0;padding-left:20px;display:grid;gap:6px}
 .prose blockquote{margin:0;border-left:3px solid var(--line);padding-left:16px;color:var(--muted)}
 .related,.sources{margin:0;padding-left:20px;display:grid;gap:6px}
+.expect{margin:0;padding-left:20px;display:grid;gap:8px}
 .rc-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px}
 .rc-card{display:flex;flex-direction:column;gap:8px;border:1px solid var(--line);background:var(--surface);border-radius:14px;padding:20px;text-decoration:none;color:inherit}
 .rc-card:hover{border-color:var(--sky-ink)}
@@ -974,4 +1009,4 @@ def expand_tokens(body, site):
                 return ('<div class="callout"><strong>Client example \u00b7 %s</strong><p><b>Goal:</b> %s</p><p><b>Result:</b> %s</p>%s</div>'
                         % (e(fm['client']), e(fm['objective']).replace('\n', ' '), e(fm['outcome']).replace('\n', ' '), link))
         raise ContentError('{{case:%s}} does not match a published case study' % slug)
-    return re.sub(r'\{\{case:([a-z0-9\-]+)\}\}', rep, body)
+    return re.sub(r'(?:<p>)?\{\{case:([a-z0-9\-]+)\}\}(?:</p>)?', rep, body)

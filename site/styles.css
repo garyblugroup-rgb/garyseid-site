@@ -279,6 +279,7 @@ ol.plain{margin:0;padding-left:22px;display:grid;gap:6px}
 .prose ul{margin:0;padding-left:20px;display:grid;gap:6px}
 .prose blockquote{margin:0;border-left:3px solid var(--line);padding-left:16px;color:var(--muted)}
 .related,.sources{margin:0;padding-left:20px;display:grid;gap:6px}
+.expect{margin:0;padding-left:20px;display:grid;gap:8px}
 .rc-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px}
 .rc-card{display:flex;flex-direction:column;gap:8px;border:1px solid var(--line);background:var(--surface);border-radius:14px;padding:20px;text-decoration:none;color:inherit}
 .rc-card:hover{border-color:var(--sky-ink)}

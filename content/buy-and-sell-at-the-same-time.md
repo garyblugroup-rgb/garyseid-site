@@ -8,7 +8,7 @@ start_here: true
 order: 1
 h1: Buying and selling a home at the same time in St. Louis
 description: How to time two closings, decide whether to buy or sell first, and avoid carrying two homes or moving twice, in Missouri and the Metro East.
-lede: Selling the home you have and buying the next one are two deals on one calendar. Here is how to line them up, whether you are downsizing, upsizing or just moving.
+lede: Selling the home you have and buying the next one are two deals on one calendar, and each depends on the other. This is how to line them up and what to do if one slips.
 summary: Decide the order based on your lender's answer and your tolerance for risk, then write both contracts around one timeline. Sell first with time after closing, buy first with enough cash flow for two payments, or close both on the same day.
 published: 2026-12-19
 reviewed: 2026-12-19
@@ -28,6 +28,8 @@ sources:
     url: https://www.consumerfinance.gov/ask-cfpb/what-is-a-home-equity-line-of-credit-heloc-en-247/
 ---
 
+Most people worry about the same three things: ending up with two mortgages, ending up with no home, or having a deal fall apart after they are committed to the other. All three are manageable if the plan is built before you list. If your next home is a smaller one, the [downsizing guide](/downsizing/) covers that side in more detail.
+
 ## Should I buy first or sell first?
 
 **The right order depends on three things: whether a lender will approve you for both, how much cash you can access, and how much uncertainty you can live with.** Neither order is always better.
@@ -38,7 +40,7 @@ sources:
 | Buy first | You can qualify for and carry both homes for a time. | Two payments if your current home sits on the market. |
 | Same-day or coordinated closings | Both transactions are planned together from the start. | A delay on one side can ripple to the other. |
 
-Start with the lender. Ask what you can borrow for the next home while you still own the first, and what that means for your monthly budget. That answer usually decides everything else.
+Start with the lender. Ask what you can borrow for the next home while you still own the first, and what that means for your monthly budget. That answer usually decides everything else. If you are buying your first home instead, the [buyer guide](/buyer-guide/) is a better starting point.
 
 ## How do I time the two closings?
 
@@ -62,21 +64,39 @@ Put these points in writing: the exact possession date, the daily amount, the de
 
 **You can wait for the sale proceeds, or borrow against the home temporarily, but borrowing adds cost and risk.** The Consumer Financial Protection Bureau explains that a home equity line of credit lets you borrow up to a limit against your home and usually carries an adjustable rate, and that the home secures the loan. If your sale falls through you would still owe the money. Compare it with simply making a contract that closes after your sale. See [using your home equity when you downsize](/resources/using-home-equity-when-you-downsize/).
 
+## What happens if one of the closings falls through?
+
+**Plan for it before you sign, because both deals depend on each other.** The usual protections are contract terms, not luck:
+
+- **Financing and inspection deadlines.** These let a purchase end without penalty under the contract's terms if the loan or the inspection does not work out. Know the dates.
+- **A home-sale contingency on your purchase.** It makes the purchase depend on your sale. Sellers often prefer offers without one, and some contracts let the seller keep marketing the home, so ask how it would work in your contract.
+- **Extra time after closing on your sale.** If your buyer's closing moves, your own plan has more room.
+- **A backup place to stay.** Know in advance who you could stay with or what short-term housing you could use, so a delay is an inconvenience and not a crisis.
+
+Contract forms and rules differ between Missouri (St. Louis REALTORS forms) and Illinois (Southwestern Illinois Board of REALTORS forms), so read the actual terms for the home you are buying.
+
 ## What about moving up to a larger home?
 
 **Moving up works the same way, with a bigger loan and often a bigger gap to cover.** If you are buying a larger home, you may need more cash for the down payment than your sale will produce, so it matters whether the purchase can wait for your proceeds. A lender can show you what you qualify for before you commit to a timeline.
 
 ## How do Missouri and Illinois differ?
 
-**The timing strategy is the same, but costs and paperwork differ.** Illinois sales involve a transfer tax and a required seller disclosure report that Missouri does not have, and occupancy permits and municipal inspections can add weeks. Because I am licensed in both states, I can plan a move across the river. See [downsizing in Missouri vs. Illinois](/resources/downsizing-in-missouri-vs-illinois/) for the details.
+**The timing strategy is the same, but costs and paperwork differ.** Illinois sales involve a transfer tax and a required seller disclosure report that Missouri does not have, and occupancy permits and municipal inspections can add weeks. Because I am licensed in both states, I can plan a move across the river. See [downsizing in Missouri vs. Illinois](/resources/downsizing-in-missouri-vs-illinois/) for the seller side and the [Missouri vs. Illinois section of the buyer guide](/buyer-guide/#g-mo-il) for the buying side.
 
 ## How do I plan a move that avoids carrying two homes?
 
-1. Talk to a lender about what you can carry, and for how long.
-2. Get a written estimate of what your current home would net.
+1. Ask a lender what you can carry, and for how long.
+2. Get a written estimate of what your current home would net, using the [seller net sheet](/seller-net-sheet/) as a starting point.
 3. Decide how much time you need after closing, and write it into the contract.
 4. Start your search before you list, so you know what is available.
-5. Prepare a backup plan if either closing slips, such as a short-term stay or storage.
+5. Have a backup plan if either closing slips, such as a short-term stay or storage.
+
+## What to expect in a free timing consultation
+
+**The call is about your dates and options, not a listing pitch.** It covers:
+
+::: expect
+:::
 
 ::: faq
 Q: Is a home-sale contingency a good idea when I buy first?
@@ -84,5 +104,5 @@ A: It protects you from owning two homes, but sellers often prefer offers withou
 Q: Can I sell and buy with a single agent?
 A: Yes. One agent can coordinate both sides, which is often easier because the dates must fit together.
 Q: Does the first consultation cost anything?
-A: No. The timing-plan consultation is free.
+A: No. The timing consultation is free and carries no obligation.
 :::

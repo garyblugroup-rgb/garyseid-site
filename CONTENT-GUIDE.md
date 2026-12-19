@@ -103,6 +103,8 @@ Standard Markdown subset: `##`/`###` headings (never `#`, the title is the H1), 
 
 ## 9. How to add a case study
 
+**The engine already supports case studies end to end; no template, navigation or code edits are needed.** Tested with a throwaway published file: a published case study gets its own page at `/stories/<slug>/`, a card on `/stories/`, an entry in the Resource Center "Client Case Studies" group, a sitemap entry, and a "Client examples" block on every page listed in its `related`. Case studies follow the Digital Authority approach: each one is tied to an authority page through `related`, answers a real question that page raises, and shows the situation, options, decision and verified outcome. `_examples/example-case-study.md` is a placeholder that is never built.
+
 Copy `example-case-study.md`. Fill every field from real documents. Set `permissions.client_approved: true` only after written approval, and record the date. Keep real names out unless `identifying_info_approved: true`. Publish as a page or set `standalone: false` and embed with `{{case:slug}}`.
 
 ## 10. Build, preview and publish safely
@@ -118,6 +120,21 @@ cd netlify/garyseid-site && python3 -m http.server 8765   # preview at http://lo
 ```
 
 Then copy the output to `/site` exactly as the README describes (`rm -rf ../site && cp -r netlify/garyseid-site ../site`, then remove `site/netlify` and `site/netlify.toml`). **Every push to `main` triggers a production deploy and costs Netlify credits.** Work on a branch, open a pull request, review, and merge to `main` only when you approve. To restore the previous production version, redeploy the `restore/2026-12-19` branch, or revert the merge commit.
+
+### Directives added in the review round
+
+* `::: expect` (empty body) renders the standard "what happens in a free consultation" list. It is used on `/downsizing/` and `/buy-and-sell-at-the-same-time/`.
+* The consultation call to action goes through `/go/downsizing`.
+
+### Where the dedicated consultation booking URL goes
+
+When the new Microsoft Bookings meeting type exists, change **one value**: `SHORTLINKS['downsizing']` in `src/build_netlify.py`. Every call to action on the new pages, the sticky card and the in-body links point at `/go/downsizing`, which redirects to it. Until then it points at the existing working Bookings meeting type. Existing pages still use `/go/book` or the old URL directly and are unchanged.
+
+### Related documents
+
+* `AI-CONTENT-SPEC.md`: the brief to give an external AI assistant. Keep it in step with this guide.
+* `VERIFICATION-CHECKLIST.md`: every legal, tax, financial, market and credential claim, with status.
+* `tests/validate_site.py <site> --baseline <old build>` also checks that existing URLs survive, no placeholder or webinar text appears, heading order, alt text and duplicate ids.
 
 ## 11. Maintenance
 

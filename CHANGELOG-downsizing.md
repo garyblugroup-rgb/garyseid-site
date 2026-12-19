@@ -9,3 +9,10 @@ Restore point: branch `restore/2026-12-19` (production at commit 02d81f3).
 * New content (7 URLs): `/downsizing/`, `/buy-and-sell-at-the-same-time/`, `/resources/`, and four articles under `/resources/`.
 * Added `CONTENT-GUIDE.md`, example templates in `content/_examples/`, and tests in `tests/`.
 * Not changed: existing page URLs and copy, forms and reCAPTCHA, Bookings link, Follow Up Boss tracker, disputed credentials.
+
+## 2026-12-19 (review round)
+* Rewrote `/downsizing/` as a full guide with the 12 homeowner questions, bold direct answers, in-body links and a consultation section; revised `/buy-and-sell-at-the-same-time/` (new "if a closing falls through" and consultation sections) and the four articles; corrected the MO vs IL table to match sources.
+* New `::: expect` directive, "Client examples" blocks, stories-index cards, reworked consultation CTA copy (educational, no obligation).
+* Contextual links added to the seller guide FAQ, buyer guide and About page (`BODY_LINKS`).
+* Added `VERIFICATION-CHECKLIST.md`, `AI-CONTENT-SPEC.md`; extended `tests/validate_site.py` (baseline preservation, placeholder and webinar text, heading order, alt text, redirect rule).
+* Fixed a bug where `{{case:slug}}` embeds were wrapped in a paragraph.

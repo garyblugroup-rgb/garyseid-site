@@ -51,4 +51,4 @@ Before you borrow, compare it with the alternatives:
 
 ## What should I do first?
 
-Get the numbers before you decide. A free [downsizing consultation](/go/downsizing) covers an estimate of your home's value, your likely net and what you want next.
+Get the numbers before you decide. A free [downsizing consultation](/go/downsizing) covers an estimate of your home's value, your likely net and what you want next. For the bigger picture, read the [downsizing guide](/downsizing/), and if your timing is tight, see [buying and selling at the same time](/buy-and-sell-at-the-same-time/).

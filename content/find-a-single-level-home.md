@@ -40,10 +40,14 @@ related:
 - Where the basement stairs are, if there is a basement.
 - The lot, including slope and the distance from parking to the door.
 
+## How do I know it will still work for me in ten years?
+
+**Look for features that cannot be added later, such as a main-floor bedroom and bathroom, a no-step or low-step entry, and room to move in hallways and doorways.** Things that can be added later, like grab bars or better lighting, matter less when you compare homes. Choose a layout you would be comfortable in even if your needs change.
+
 ## What should I ask about an association?
 
 **Ask for the documents before you make an offer.** Request the budget, the reserve study if there is one, recent meeting minutes, the rules and any pending or planned special assessments. Find out exactly what the monthly fee covers, because it differs a great deal between communities.
 
 ## How do I find one in my own neighborhood?
 
-**Tell me your streets and boundaries, and I will watch for new listings in that area first.** Staying close to your current neighborhood is a common goal, and single-level homes there can be scarce, so alerts and early showings matter. If you want to talk it through, [schedule a free downsizing consultation](/go/downsizing).
+**Tell me your streets and boundaries, and I will watch for new listings in that area first.** Staying close to your current neighborhood is a common goal, and single-level homes there can be scarce, so alerts and early showings matter. If you are also deciding whether to buy before you sell, see [buying and selling at the same time](/buy-and-sell-at-the-same-time/). To talk it through, [schedule a free downsizing consultation](/go/downsizing).

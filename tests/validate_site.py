@@ -87,6 +87,48 @@ html_all = lambda p: open(os.path.join(root, p.strip('/'), 'index.html') if p !=
 for pth in pages:
     t = html_all(pth) if pth != '/404.html' else open(os.path.join(root, '404.html'), encoding='utf8').read()
     if 'WT-YYYBBGFE' not in t: errs.append(f'{pth}: Follow Up Boss tracker missing')
+
+# ---- extended checks ----
+args = sys.argv[2:]
+base = args[args.index('--baseline') + 1] if '--baseline' in args else None
+rd = open(os.path.join(root, '_redirects')).read()
+for need in ('/go/book ', '/go/review ', '/go/search ', '/go/downsizing '):
+    if need not in rd: errs.append(f'_redirects missing rule {need.strip()}')
+if re.search(r'/go/downsizing (\S+) 302', rd) is None: errs.append('/go/downsizing is not a 302 redirect')
+for d in re.findall(r'<lastmod>(.*?)</lastmod>', sm):
+    if not re.fullmatch(r'\d{4}-\d{2}-\d{2}', d): errs.append(f'bad lastmod {d}')
+new_pages = set(pages)
+if base:
+    bp = set()
+    for dp, _, fn in os.walk(base):
+        for f in fn:
+            if f.endswith('.html'):
+                rel = '/' + os.path.relpath(os.path.join(dp, f), base).replace('index.html', '').replace('\\', '/')
+                bp.add('/404.html' if rel.endswith('404.html') else rel)
+    for u in sorted(bp - set(pages)): errs.append(f'existing URL missing from build: {u}')
+    new_pages = set(pages) - bp
+    print(f'{len(bp)} baseline pages preserved; {len(new_pages)} new pages: ' + ', '.join(sorted(new_pages)))
+BAD = ('Placeholder', 'EXAMPLE ONLY', 'TEST CLIENT', 'TODO:', 'lorem', 'Lorem', 'example-guide', 'example-article', 'example-case')
+for pth in sorted(new_pages):
+    t = open(os.path.join(root, pth.strip('/'), 'index.html'), encoding='utf8').read()
+    main = re.search(r'<main>(.*)</main>', t, re.S).group(1)
+    for b in BAD:
+        if b in main: errs.append(f'{pth}: contains {b!r}')
+    for w in ('webinar.garyseid.com', 'Register', 'webinar-slot'):
+        if w in main: errs.append(f'{pth}: unfinished webinar content ({w})')
+    if 'noindex' in t: errs.append(f'{pth}: new page is noindex')
+    levels = [int(x) for x in re.findall(r'<h([1-6])[ >]', main)]
+    for a, b in zip(levels, levels[1:]):
+        if b > a + 1: errs.append(f'{pth}: heading level jumps h{a} to h{b}')
+    if re.search(r'<img(?![^>]*\balt=)', main): errs.append(f'{pth}: image without alt')
+    if re.search(r'<a[^>]*>\s*</a>', main): errs.append(f'{pth}: empty link')
+    if re.search(r'<th>', main): errs.append(f'{pth}: table header without scope')
+    if '<html lang="en">' not in t: errs.append(f'{pth}: missing html lang')
+    ids2 = re.findall(r' id="([^"]+)"', main)
+    if len(ids2) != len(set(ids2)): errs.append(f'{pth}: duplicate element ids')
+rc = open(os.path.join(root, 'resources', 'index.html'), encoding='utf8').read()
+for grp in re.findall(r'<div class="stack rc-group"[^>]*>(.*?)</div></div>', rc, re.S):
+    if 'class="rc-card' not in grp: errs.append('empty category on /resources/')
 print(f'{len(pages)} pages, {len(locs)} sitemap URLs')
 for w in warn: print('WARN', w)
 for e in errs: print('ERROR', e)

@@ -26,7 +26,7 @@ related:
 - Title and closing fees, and any prorated property taxes.
 - Repairs or credits that result from the buyer's inspection.
 - Occupancy permit or municipal inspection fees, where required.
-- In Illinois, a state transfer tax of $0.50 per $500 of price plus a county tax, usually paid by the seller, although the contract decides. For example, a $300,000 sale would carry $300 of state tax before the county portion. That figure is a hypothetical to show the formula.
+- In Illinois, a state transfer tax of $0.50 per $500 of price, plus a county tax where the county imposes one and sometimes a municipal tax. The seller usually pays, although the contract decides. For example, a $300,000 sale would carry $300 of state tax before the county portion. That figure is a hypothetical to show the formula.
 - Payoff of your mortgage and any other liens.
 
 ## Costs of preparing the home
@@ -47,4 +47,4 @@ related:
 
 ## How do I put it together?
 
-Add your estimated sale price, subtract your payoff and every cost above, and you have the amount available for your next home. A free [downsizing consultation](/go/downsizing) produces this estimate in writing.
+Add your estimated sale price, subtract your payoff and every cost above, and you have the amount available for your next home. The [seller net sheet calculator](/seller-net-sheet/) does the arithmetic for a sale. A free [downsizing consultation](/go/downsizing) produces this estimate in writing.
