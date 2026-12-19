@@ -1,0 +1,29 @@
+# Resource Center categories. A category appears on /resources/ only when it
+# contains at least one published item. Keys are used in front matter `category:`.
+topics:
+  downsizing:
+    title: Downsizing
+    blurb: Moving to a smaller, easier-to-maintain home without rushing or moving twice.
+  first-time-buyers:
+    title: First-Time Homebuyers
+    blurb: Costs, programs and steps for buying your first home in Missouri or Illinois.
+  buy-and-sell:
+    title: Buying and Selling Simultaneously
+    blurb: Timing two transactions so the closings, possession and financing line up.
+  upsizing:
+    title: Upsizing
+    blurb: Moving up to more space, and paying for it wisely.
+  selling:
+    title: Selling Your Home
+    blurb: Pricing, preparing and marketing a home in this market.
+  mo-vs-il:
+    title: Missouri vs. Illinois Real Estate
+    blurb: How taxes, disclosures and closing practices differ on each side of the river.
+# Groups driven by content type rather than topic.
+groups:
+  case-studies:
+    title: Client Case Studies
+    blurb: Real client situations with verified outcomes, shared with permission.
+  webinars-videos:
+    title: Webinars and Videos
+    blurb: Live sessions, replays and short educational videos.
