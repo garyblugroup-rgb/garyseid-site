@@ -1,71 +1,59 @@
-# Verification checklist for the new content
+# Verification checklist (final, verified 2026-12-19)
 
-Status key: **V** = checked against an official or primary source on 2026-12-19. **S** = supported only by secondary sources, so confirm before publishing. **G** = a statement of Gary's own practice or market knowledge that only Gary can confirm. **N** = not yet verified by anyone.
+**Status key.** **Verified**: matches an official or primary source. **Qualified**: wording changed to what the source supports. **Removed**: not verifiable, no longer published. **Practice**: a customary practice or Gary's own method, not a legal requirement, worded as such. **Gary to confirm**: only Gary can confirm (see CREDENTIALS-FOR-CONFIRMATION.md for personal and professional claims).
 
-## A. Tax and financial claims
+"Recommended wording" is what is now live on the branch. Dates are all 2026-12-19. Property tax rates are no longer published anywhere on the new pages, because bills vary by county, municipality, school district and taxing district.
 
-| # | Claim | Page(s) | Status | Source / action |
+## 1. Legal requirements and public rules
+
+| # | Existing website wording (before this round) | Source | Status | Recommended / current wording |
 |---|---|---|---|---|
-| A1 | A main-home seller can generally exclude up to $250,000 of gain ($500,000 on most joint returns). | Downsizing guide, equity article | V | IRS Topic 701, https://www.irs.gov/taxtopics/tc701 |
-| A2 | Ownership and use tests: owned and lived in the home as main home at least 2 of the 5 years before sale. | Same | V | IRS Topic 701 |
-| A3 | Generally not allowed if the exclusion was used on another home sold in the prior 2 years. | Same | V | IRS Topic 701 (see Pub. 523 for exceptions) |
-| A4 | A home equity loan is a specific amount borrowed. A HELOC is a line you can draw repeatedly, usually at an adjustable rate. Both are secured by the home. | Guide, equity article, buy-and-sell guide | V | CFPB, https://www.consumerfinance.gov/ask-cfpb/what-is-a-home-equity-line-of-credit-heloc-en-247/ |
-| A5 | If you fall behind on a HELOC you could lose the home. | Equity article | V | CFPB HELOC booklet and Ask CFPB pages |
-| A6 | Hypothetical: $300,000 sale carries $300 of Illinois state transfer tax. | Costs article | V (arithmetic) | $300,000 / $500 = 600 units x $0.50. Labeled hypothetical in the text. |
-| A7 | "A tax professional should confirm your situation." | Several | n/a | Disclaimer, not a claim. |
+| 1 | "Illinois sellers must give a Residential Real Property Disclosure Report" before the contract is signed. | Illinois Residential Real Property Disclosure Act, 765 ILCS 77/20 and 77/35, https://www.ilga.gov/legislation/ilcs/ilcs3.asp?ActID=2175 | Verified (legal requirement) | Unchanged. |
+| 2 | "Illinois requires a seller disclosure report that Missouri does not." | Same act. The Missouri side was confirmed only through secondary sources. | Qualified | "Illinois law requires a specific seller disclosure report before the contract is signed." The comparison to Missouri was removed from the guide and buy-and-sell page. |
+| 3 | Missouri: "No state-mandated form, but concealing known defects creates liability." | RSMo 339.730, https://revisor.mo.gov/main/OneSection.aspx?section=339.730 (licensees must disclose adverse material facts known or that should have been known); RSMo 442.600 (psychologically impacted property). The "no statewide form" part rests on secondary sources. | Qualified | "Missouri law requires real estate licensees to disclose adverse material facts they know or should have known. Many sellers also complete a Missouri REALTORS disclosure form." (The second sentence is practice.) |
+| 4 | "Sellers must give a radon pamphlet and disclose known results" (IL). | Illinois Radon Awareness Act, 420 ILCS 46/10 | Verified (legal requirement) | Unchanged. |
+| 5 | Missouri radon: "No state disclosure law." | No official source found. | Removed | "Testing is wise in either state." |
+| 6 | "Illinois charges a transfer tax": $0.50 per $500 state; county up to $0.25 per $500; some municipalities add; seller usually pays. | Illinois Department of Revenue; 35 ILCS 200/31; 55 ILCS 5/5-1031 | Verified (rate and structure are law; who pays is customary and the pages say the contract decides) | Unchanged. |
+| 7 | "Missouri: No state transfer tax." | Missouri Constitution Art. X, Sec. 25, https://revisor.mo.gov/main/OneSection.aspx?section=X+++25 (bars new taxes on the sale or transfer of real estate adopted after Nov. 2, 2010). No Missouri DOR page stating "no transfer tax" was found. | Qualified | "No state transfer tax." Gary or a title company should confirm there is no local transfer tax in the cities he serves. |
+| 8 | "Both states require a lead-based paint disclosure for homes built before 1978." | EPA/HUD rule, 40 CFR Part 745 Subpart F, https://www.epa.gov/lead/lead-based-paint-disclosure-rule-section-1018-title-x | Verified (federal legal requirement, "most housing", some exemptions such as foreclosure sales) | "Federal law requires sellers of most homes built before 1978 to disclose known lead-based paint information, in both states." |
+| 9 | "Illinois licenses home inspectors." | Home Inspector License Act, 225 ILCS 441, IDFPR https://idfpr.illinois.gov/profs/homeinspect.html. The Act was due to sunset 1 Jan 2027; IDFPR reports a 2026 law (Public Act 104-0796) extending sunsets to 2032, https://idfpr.illinois.gov/ola | Verified. Recheck the sunset extension on ilga.gov before launch. | Unchanged. |
+| 10 | "Missouri does not license home inspectors." | Trade sources; 2026 licensing bill HB 1832 was introduced, https://documents.house.mo.gov/billtracking/bills261/sumpdf/HB1832I.pdf. No official statement found. | Qualified | "As of December 2026 Missouri does not license home inspectors." Gary to confirm. |
+| 11 | Mine subsidence: "34 Illinois counties, including St. Clair" mandatory. | Illinois Mine Subsidence Insurance Fund, https://www.imsif.com/am-i-at-risk/ (lists Madison and St. Clair among the 34) | Verified | "...including Madison and St. Clair..." (Madison added). Dropped "confirm the rule for your county." |
+| 12 | Missouri mine subsidence: "Ask your insurer whether coverage is available." | None needed. | Practice (advice) | Unchanged. |
+| 13 | Missouri vehicle tax: "Yearly, on vehicles you own." | City of St. Louis Assessor https://www.stlouis-mo.gov/government/departments/assessor/personal-property/personal-property-individual.cfm ; Jackson County https://www.jacksongov.org/Government/Departments/Assessment/Individual-Personal-Property (assessed on property owned January 1) | Verified | "Vehicles you own on January 1 are assessed for a yearly personal property tax by your county or the City of St. Louis." |
+| 14 | Illinois vehicle tax: "None." | No official source retrieved. IDOR: vehicle tax is owed at the registration location, https://www.illinois.gov/news/press-release.31481.html | Qualified | "Illinois taxes a vehicle when it is titled and registered. Ask the Illinois Department of Revenue how it applies to a vehicle you already own." |
+| 15 | "Occupancy permit: required by most municipalities." | City of St. Louis requires a Certificate of Inspection for residential sales, https://www.stlouis-mo.gov/government/departments/public-safety/building/permits/occupancy-permits/residential-occupancy.cfm . Pagedale and St. Ann require one; Crestwood says none is required when sold owner to owner, https://cityofcrestwood.org/508/Apply-For-Permits-or-Licenses | Qualified (varies by city) | "Rules are set by each city or village. The City of St. Louis requires an inspection for residential sales, and many St. Louis County municipalities do too." |
+| 16 | "St. Louis County inspections can take four to six weeks to schedule." | No official source for timing. | Removed | "Ask early how long scheduling takes." |
+| 17 | "In Collinsville the seller must apply before closing." | City of Collinsville Residential Occupancy Program, https://collinsvilleil.org/departments/community-development/building-permits-and-inspections/residential-occupancy-program (seller must apply, even if sold as-is) | Verified | "In Collinsville the seller must apply for the permit." (Their commercial page states a seven-day lead time before title transfer; confirm the residential timing with the city before quoting it.) |
 
-## B. Legal and regulatory claims
+## 2. Taxes and financial information
 
-| # | Claim | Page(s) | Status | Source / action |
+| # | Existing website wording | Source | Status | Recommended / current wording |
 |---|---|---|---|---|
-| B1 | Illinois requires a Residential Real Property Disclosure Report delivered before the contract is signed. | Guide, MO vs IL | V | 765 ILCS 77/20 and 77/35 |
-| B2 | Illinois sellers must give the IEMA radon pamphlet and a radon disclosure that includes known elevated test results. | MO vs IL | V | 420 ILCS 46/10 |
-| B3 | Illinois state transfer tax is $0.50 per $500. Counties may impose up to $0.25 per $500. Some municipalities add tax. Seller usually pays. | Costs, MO vs IL, guide | V | Illinois Department of Revenue; 35 ILCS 200/31; 55 ILCS 5/5-1031. "Seller usually pays" is custom, which the pages say the contract decides. |
-| B4 | Missouri has no state transfer tax. | MO vs IL, guide | N | Confirm with Missouri Department of Revenue or a title company. |
-| B5 | Missouri has no state-mandated seller disclosure form, though concealing known defects creates liability. | MO vs IL | N | Confirm with Missouri Real Estate Commission or St. Louis REALTORS. The page currently says only that Missouri lacks the Illinois-style required form. |
-| B6 | Missouri does not license home inspectors. | MO vs IL | S | Multiple trade sources; a 2026 licensing bill (HB 1832) appears pending. Recheck before launch. |
-| B7 | Illinois licenses home inspectors. | MO vs IL | S | Secondary sources. Confirm with IDFPR. |
-| B8 | In 34 Illinois counties, including St. Clair, mine subsidence coverage is included in homeowners policies unless rejected in writing. | MO vs IL | S | Illinois Mine Subsidence Insurance Fund, https://www.imsif.com. Whether Madison County is mandatory was not confirmed. Check the county map. |
-| B9 | Missouri mine subsidence: "ask your insurer whether coverage is available." | MO vs IL | N | Softened from the old "optional" wording because no source was found. |
-| B10 | Lead-based paint disclosure applies to homes built before 1978 in both states. | Guide | N | Federal rule (EPA/HUD). Confirm and add a source. |
-| B11 | Most municipalities require an occupancy permit. | Guide, MO vs IL | G | Gary's market knowledge, carried over from the existing seller guide. |
-| B12 | St. Louis County occupancy inspections can take four to six weeks to schedule. | Guide, MO vs IL | G | From the existing site. Confirm current timing. |
-| B13 | In Collinsville the seller must apply for the permit before closing. | MO vs IL | G | From the existing site. Confirm with the City of Collinsville. |
-| B14 | Missouri charges personal property tax on vehicles. Illinois does not. | MO vs IL, guide | N | Confirm with Missouri DOR. |
-| B15 | Closings here are handled by title companies and attorneys are not typically used. | Guide, MO vs IL | G | Gary's practice (also in his notes). |
-| B16 | Contract forms: St. Louis REALTORS (MO) and Southwestern Illinois Board of REALTORS (IL). | Buy-and-sell guide, MO vs IL | G | Matches Gary's own form usage. |
+| 18 | A seller can generally exclude up to $250,000 of gain, or $500,000 on most joint returns. | IRS Topic 701, https://www.irs.gov/taxtopics/tc701 | Verified | Unchanged. Says "rules and exceptions apply" and refers to a tax professional. |
+| 19 | Must have owned and lived in the home as a main home at least two of the five years before sale; generally not used on another sale in the prior two years. | IRS Topic 701; Pub. 523 | Verified | Unchanged. |
+| 20 | A home equity loan is a set amount; a HELOC is a line you can draw repeatedly, usually adjustable; both secured by the home; you could lose the home if you fall behind. | CFPB, https://www.consumerfinance.gov/ask-cfpb/what-is-a-home-equity-line-of-credit-heloc-en-247/ | Verified | Unchanged. No rates or terms are quoted. |
+| 21 | Hypothetical: a $300,000 Illinois sale carries $300 of state transfer tax. | Arithmetic from item 6 | Verified, labeled hypothetical | Unchanged. |
+| 22 | Property taxes: "Missouri's statewide effective rate has been close to the national average"; Madison and St. Clair "roughly 2%" and "homes there often cost less." | Secondary sources only; rates vary by taxing district. | Removed | "Bills vary by county, municipality, school district and other taxing districts." The pages tell readers to compare the actual bill for each home. |
+| 23 | "A tax professional should confirm your situation." | n/a | Disclaimer | Unchanged. |
 
-## C. Market and cost claims
+## 3. Customary practice and Gary's method (not legal requirements)
 
-| # | Claim | Page(s) | Status | Source / action |
-|---|---|---|---|---|
-| C1 | Missouri's statewide effective property tax rate has been close to the national average. | MO vs IL | S | Illinois Policy (2017: Missouri 1.10%, just below national). Secondary and dated. |
-| C2 | Madison and St. Clair counties' effective rates are roughly 2% of home value, well above the national average. | MO vs IL | S | County data sites (Madison about 1.92%, St. Clair about 2.0 to 2.1%); national averages vary by source (0.9% to 1.2%). Replace with a dated official or Census source before launch. |
-| C3 | Homes in Metro East counties often cost less. | MO vs IL | G | Qualitative, carried from the existing buyer guide. |
-| C4 | No sale-price, days-on-market, inventory or savings statistics are published. | All | n/a | Do not add any without a MARIS or Census source and a date. |
+These are worded as practice, not law. Gary should read each once.
 
-## D. Practice claims (only Gary can confirm)
-
-| # | Claim | Status |
+| # | Wording | Status |
 |---|---|---|
-| D1 | A rent-back (time after closing) is negotiable and buyers are more willing when the rest of the offer is strong. | G |
-| D2 | Sellers generally prefer offers without a home-sale contingency. | G |
-| D3 | I coordinate dates among title companies, the lender and both sets of agents. | G |
-| D4 | I can set up listing alerts and check entries, bathrooms and doorways in person. | G |
-| D5 | The consultation is free with no obligation, and covers the five listed topics. | G |
-| D6 | Consultation format and length are not stated on the site. Confirm before adding. | G |
+| 24 | A rent-back is negotiated in the contract; buyers are more likely to agree when the rest of the offer is strong. | Practice. Gary to confirm. |
+| 25 | Sellers often prefer offers without a home-sale contingency. | Practice. Gary to confirm. |
+| 26 | Closings here are handled by title companies; "In my transactions, attorneys are not customary." | Practice. Consistent with Gary's stated experience. |
+| 27 | Contract forms: St. Louis REALTORS (MO), Southwestern Illinois Board of REALTORS (IL). | Practice, matches his forms. |
+| 28 | Coordinating dates among title, lender and agents; checking entries and doorways in person; listing alerts. | Gary's service. Gary to confirm. |
+| 29 | The consultation is free, no obligation, and covers five topics. | Gary's offer. Format and length are not stated on the site. Confirm before adding. |
 
-## E. Professional credentials and personal claims on the new pages
+## 4. Not published (by design)
+Property tax relief programs, financing terms or rates, legal conclusions about contract enforceability, sale prices, days on market or inventory statistics, webinar dates.
 
-| # | Claim | Status |
-|---|---|---|
-| E1 | Licensed in Missouri and Illinois. | Carried from the existing site and license numbers on file. Confirm active status. |
-| E2 | "I close 40 to 50 homes a year." | Carried from the existing About page. Confirm it is current. |
-| E3 | Before real estate I ran an income tax preparation practice and an IT consulting business. | Carried from the existing About page. |
-| E4 | Not used on the new pages: University of Oregon, top-agent 2023, RealTrends, ABR, MBA/MIM, review counts, coaching role. | Left unchanged on the existing pages, awaiting your confirmation of the disputed ones. |
-
-## F. Intentionally not published (decision needed)
-
-* **Property tax relief programs.** Illinois Low-Income Senior Citizens Assessment Freeze Homestead Exemption (35 ILCS 200/15-172) and Missouri's Property Tax Credit Claim (MO-PTC) are the candidates. Eligibility and income limits change and should be copied only from the county assessor, Illinois Department of Revenue and Missouri Department of Revenue. Both are age-based, so describing them on a downsizing page raises a fair housing review question. Not mentioned on any page.
-* **Financing claims** such as specific rates, down-payment minimums or bridge-loan terms. None published. The pages tell readers to ask a lender.
-* **Legal conclusions** about contingency enforcement or rent-back liability. The pages describe options in general terms and refer to the actual contract.
+## 5. Still open before production
+1. Recheck on ilga.gov that Public Act 104-0796 includes the Home Inspector License Act (IDFPR says the sunset extension was signed 2026-08-07).
+2. Gary confirms items 7 (no local transfer tax), 10, and 24 to 29.
+3. Optional: ask the City of Collinsville for its residential timing.

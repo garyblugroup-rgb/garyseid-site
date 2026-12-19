@@ -27,6 +27,8 @@ ID_PERSON = BASE + '/#person'
 ID_AGENT = BASE + '/#agent'
 ID_ORG = BASE + '/#org'
 
+INVENTORY_KEYS = ('market', 'decision', 'property', 'proof', 'next_question')
+ADDRESS_RE = re.compile(r'\b\d{2,5}\s+(?:[NSEW]\.?\s+)?[A-Z][A-Za-z]+(?:\s[A-Z][A-Za-z]+)?\s(?:St|Street|Ave|Avenue|Rd|Road|Dr|Drive|Ln|Lane|Ct|Court|Blvd|Way|Pl|Place|Ter|Terrace)\b')
 TYPES = ('guide', 'article', 'case-study', 'webinar', 'video', 'market-guide')
 STATUSES = ('published', 'draft', 'example')
 CTA_KINDS = ('downsize', 'buyer', 'seller', 'move', 'buysell')
@@ -528,8 +530,21 @@ def validate_item(it, cats):
         if t == 'guide' and len(it.body.split()) < 600:
             errs.append('%s: a published guide needs 600+ words' % w)
         if t == 'case-study':
-            _require(errs, fm, ['client', 'facts', 'objective', 'challenge', 'options', 'factors', 'decision',
-                                'role', 'outcome', 'lessons', 'permissions', 'verified', 'reviewed'], w)
+            _require(errs, fm, ['client', 'question', 'parent', 'facts', 'objective', 'challenge', 'options', 'factors',
+                                'decision', 'role', 'outcome', 'lessons', 'permissions', 'verified', 'reviewed', 'inventory'], w)
+            inv = fm.get('inventory') or {}
+            for k in INVENTORY_KEYS:
+                if not inv.get(k):
+                    errs.append('%s: inventory needs %s (private; used for the case study inventory, never shown)' % (w, k))
+            # confidentiality: no prices or street addresses unless approved
+            if (fm.get('permissions') or {}).get('identifying_info_approved') is not True:
+                blob = ' '.join(str(fm.get(k, '')) for k in ('title', 'description', 'lede', 'summary', 'client', 'question', 'objective',
+                                'challenge', 'factors', 'decision', 'role', 'outcome', 'check_first', 'other_option_fits')) + ' ' + it.body
+                blob += ' ' + ' '.join(str(o) for o in (fm.get('options') or [])) + ' ' + ' '.join(str(x) for x in (fm.get('facts') or []))
+                if ADDRESS_RE.search(blob):
+                    errs.append('%s: looks like it contains a street address, but identifying_info_approved is not true' % w)
+                if not (fm.get('permissions') or {}).get('price_approved') and re.search(r'\$\s?\d{2,3},\d{3}', blob):
+                    errs.append('%s: contains a dollar price; remove it or set permissions.price_approved: true after written approval' % w)
             p = fm.get('permissions') or {}
             if not (p.get('client_approved') is True and p.get('identifying_info_approved') is not None and _is_date(p.get('approved_on'))):
                 errs.append('%s: case study needs permissions: client_approved: true, identifying_info_approved, approved_on' % w)
@@ -549,7 +564,7 @@ def validate_item(it, cats):
         if t == 'video':
             _require(errs, fm, ['video_url'], w)
         if t == 'market-guide':
-            _require(errs, fm, ['area', 'data_as_of', 'data_source'], w)
+            _require(errs, fm, ['area', 'data_as_of', 'data_source', 'local_difference'], w)
     wb = fm.get('webinar')
     if wb:
         for k in ('title', 'when', 'url'):
@@ -598,9 +613,11 @@ def load_content(include_unpublished=False):
             it.published = fm['published']
             it.preview_only = status != 'published'
             items[it.path] = it
+    site = {'items': items, 'cats': cats, 'existing': existing}
+    errors.extend(cross_validate(site))
     if errors:
         raise ContentError('\n'.join(errors))
-    return {'items': items, 'cats': cats, 'existing': existing}
+    return site
 
 
 # --------------------------------------------------------------------------
@@ -687,12 +704,15 @@ def cta_href(kind):
 
 CASE_FIELDS = [('objective', 'Client objective'), ('challenge', 'Primary challenge'), ('options', 'Options we weighed'),
                ('factors', 'What shaped my recommendation'), ('decision', 'The client\'s decision'),
-               ('role', 'My role'), ('outcome', 'Verified outcome'), ('lessons', 'Lessons for other homeowners')]
+               ('role', 'My role'), ('outcome', 'Verified outcome'), ('check_first', 'What to check first'),
+               ('other_option_fits', 'When another option might fit'), ('lessons', 'Lessons for other homeowners')]
 
 
 def case_sections(fm, ctx):
     h = ''
     for key, label in CASE_FIELDS:
+        if key not in fm:
+            continue  # optional fields: check_first, other_option_fits
         v = fm[key]
         h += '<div class="stack" style="gap:10px"><h2 id="%s">%s</h2>' % (slugify(label), e(label))
         if key == 'options':
@@ -732,6 +752,7 @@ def render_item(site, it, backlinks):
         main += '<nav class="onpage" aria-label="On this page"><strong>On this page</strong><ol>%s</ol></nav>' % ''.join(
             '<li><a href="#%s">%s</a></li>' % (sid, t) for sid, t in ctx.h2)
     if it.type == 'case-study':
+        main += '<div class="callout"><strong>The question this answers</strong><p>%s</p></div>' % inline(fm['question'], ctx)
         main += case_sections(fm, ctx)
         if fm.get('testimonial'):
             t = fm['testimonial']
@@ -1010,3 +1031,32 @@ def expand_tokens(body, site):
                         % (e(fm['client']), e(fm['objective']).replace('\n', ' '), e(fm['outcome']).replace('\n', ' '), link))
         raise ContentError('{{case:%s}} does not match a published case study' % slug)
     return re.sub(r'(?:<p>)?\{\{case:([a-z0-9\-]+)\}\}(?:</p>)?', rep, body)
+
+
+def cross_validate(site):
+    """Checks that need the whole site: case-study parents, and near-duplicate local guides."""
+    errs = []
+    for p, it in site['items'].items():
+        if it.preview_only:
+            continue
+        fm = it.fm
+        if it.type == 'case-study':
+            try:
+                par = resolve_ref(site, fm.get('parent'))
+            except Exception:
+                par = None
+            target = site['items'].get(par) if par else None
+            if not par or (target is not None and target.type == 'case-study'):
+                errs.append('%s: parent %r must be a published guide, article or existing page (choose the parent page first)' % (it.relpath, fm.get('parent')))
+            else:
+                rel = [resolve_ref(site, r) for r in (fm.get('related') or [])]
+                if par not in rel:
+                    errs.append('%s: related must include the parent page %s' % (it.relpath, fm.get('parent')))
+    mgs = [it for it in site['items'].values() if it.type == 'market-guide' and not it.preview_only]
+    import difflib
+    for i in range(len(mgs)):
+        for j in range(i + 1, len(mgs)):
+            a, b = mgs[i], mgs[j]
+            if difflib.SequenceMatcher(None, a.body, b.body).quick_ratio() > 0.8 and difflib.SequenceMatcher(None, a.body, b.body).ratio() > 0.6:
+                errs.append('%s and %s are near-duplicates. Local guides must differ in substance, not only the place name.' % (a.relpath, b.relpath))
+    return errs

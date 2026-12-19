@@ -7,7 +7,7 @@ category: mo-vs-il
 order: 1
 description: How taxes, disclosures, inspections and closing practices differ when you sell or buy in St. Louis, Missouri versus the Illinois Metro East.
 lede: Many St. Louis-area homeowners can choose between Missouri and Illinois for their next home. These are the differences that affect the numbers and the paperwork.
-summary: Missouri has no transfer tax or required seller disclosure form, but has personal property tax on vehicles. Illinois has a transfer tax, a required seller disclosure report and radon disclosure, and state-licensed inspectors. Property tax rates and occupancy permits vary by location.
+summary: Missouri has no state transfer tax and assesses yearly personal property tax on vehicles. Illinois has a state transfer tax, a required seller disclosure report and radon disclosure, and licensed inspectors. Property tax bills and occupancy permits vary by location.
 published: 2026-12-19
 reviewed: 2026-12-19
 cta: downsize
@@ -25,20 +25,20 @@ related:
 
 | Topic | Missouri (St. Louis City and County) | Illinois (Metro East) |
 |---|---|---|
-| Property taxes | Generally lower than Illinois. Missouri's statewide effective rate has been close to the national average. | Higher. County estimates put the effective rate in Madison and St. Clair counties at roughly 2% of home value, well above the national average, though homes there often cost less. |
+| Property taxes | Bills vary by county, municipality, school district and other taxing districts. | Bills vary the same way. Do not rely on a statewide or county average. |
 | Transfer tax | No state transfer tax. | State tax of $0.50 per $500 of price, plus a county tax of up to $0.25 per $500 where the county imposes one. Some municipalities add their own. The seller usually pays, but the contract decides. |
-| Personal property tax | Yearly, on vehicles you own. | None. |
-| Seller disclosure | No state-mandated form, but concealing known defects creates liability. | A Residential Real Property Disclosure Report must be given before the contract is signed. |
-| Radon | No state disclosure law. Testing is still wise. | Sellers must give a radon pamphlet and disclose known results. |
-| Home inspectors | Not licensed by the state, so ask about training, certification and insurance. | Licensed by the state. |
-| Mine subsidence insurance | Ask your insurer whether coverage is available for the home. | In 34 Illinois counties, including St. Clair, it is included in homeowners policies unless you reject it in writing. Elsewhere you can ask to add it. Confirm the rule for your county. |
-| Occupancy permit | Required by most municipalities. St. Louis County inspections can take four to six weeks to schedule. | Required by most towns, with rules and fees that vary. In Collinsville the seller must apply before closing. |
+| Vehicle taxes | Vehicles you own on January 1 are assessed for a yearly personal property tax by your county or the City of St. Louis. | Illinois taxes a vehicle when it is titled and registered. Ask the Illinois Department of Revenue how it applies to a vehicle you already own. |
+| Seller disclosure | Missouri law requires real estate licensees to disclose adverse material facts they know or should have known. Many sellers also complete a Missouri REALTORS disclosure form. | A Residential Real Property Disclosure Report must be given before the contract is signed. |
+| Radon | Testing is wise in either state. | Sellers must give a radon pamphlet and disclose known test results. |
+| Home inspectors | As of December 2026 Missouri does not license home inspectors, so ask about training, certification and insurance. | Licensed by the state. |
+| Mine subsidence insurance | Ask your insurer whether coverage is available for the home. | In 34 Illinois counties, including Madison and St. Clair, it is included in homeowners policies unless you reject it in writing. Elsewhere you can ask to add it. |
+| Occupancy permit | Rules are set by each city or village. The City of St. Louis requires an inspection for residential sales, and many St. Louis County municipalities do too. Ask early how long scheduling takes. | Rules are set by each town. In Collinsville the seller must apply for the permit. |
 
 ## What do these differences mean for a downsizer?
 
-**They affect your net proceeds, your monthly costs and your timeline.** Selling in Illinois subtracts a transfer tax that a Missouri sale does not. Buying in Illinois may mean a higher yearly tax bill on a similar home, while Missouri adds a yearly tax on vehicles. Occupancy permits can add weeks, so they influence when you list.
+**They affect your net proceeds, your monthly costs and your timeline.** Selling in Illinois subtracts a transfer tax that a Missouri sale does not. Property tax bills differ by taxing district, so compare the actual bill for each home you consider. Missouri also adds a yearly tax on vehicles. Occupancy permits can add weeks, so they influence when you list.
 
-Both states require a lead-based paint disclosure for homes built before 1978. Closings in this market are handled by title companies, and attorneys are not typically used.
+Federal law requires sellers of most homes built before 1978 to disclose known lead-based paint information, in both states. In my transactions, closings are handled by title companies and attorneys are not customary.
 
 ## Which side is better?
 

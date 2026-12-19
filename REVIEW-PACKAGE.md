@@ -36,7 +36,7 @@ Each is a question or scenario; only real, approved files become case studies.
 Patrick Ferry's Digital Authority methodology: the engine follows what Gary's notes describe (authority pages, a key expertise page, per-client case studies linked to them). I have not seen the framework itself; sharing it would let me align the templates exactly.
 
 ## 4. Facts needing Gary's confirmation
-See VERIFICATION-CHECKLIST.md. Most important: Metro East property tax rates (need a dated official source), Missouri transfer tax and disclosure statements, lead paint, mine subsidence outside the 34 counties, occupancy permit and county timing statements, and contract-form details only Gary knows. Disputed credentials are unchanged and absent from the new pages. Property tax relief programs are intentionally not published.
+See VERIFICATION-CHECKLIST.md (legal and tax items verified against official sources on 2026-12-19; generalized property tax rates removed) and CREDENTIALS-FOR-CONFIRMATION.md for personal and professional claims.
 
 ## 5. Validation
 **Verified locally:** 24 original URLs preserved; 7 new pages; 22 sitemap URLs resolve; canonicals; internal links and anchors; JSON-LD valid and matches visible content; Netlify forms, reCAPTCHA and the Follow Up Boss tracker on every page; `/go/downsizing` rule present in `_redirects`; example files excluded; no webinar or placeholder text; no empty categories; heading order, alt text and unique ids; contrast of new colors (all above 5:1); engine tests pass; a throwaway case study published correctly and was then removed.

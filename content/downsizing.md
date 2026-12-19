@@ -102,8 +102,8 @@ Read the association's documents before you make an offer on a villa or condo. W
 - Begin with the spaces you use least: the basement, attic, garage and spare rooms. Sort into keep, give to family, donate and sell.
 - Ask family members now what they want, so it does not become a last-minute decision.
 - Fix what an inspector is likely to flag, and gather records of major updates and warranties.
-- Start any required occupancy permit early. Most municipalities require one, and in St. Louis County the inspection can take four to six weeks to schedule.
-- Illinois sellers must give a Residential Real Property Disclosure Report, and homes built before 1978 need a lead-based paint disclosure in both states.
+- Start any required occupancy permit early. Many cities and villages require one, and the rules differ by municipality, so ask yours how long scheduling takes.
+- Illinois sellers must give a Residential Real Property Disclosure Report, and federal law requires a lead-based paint disclosure for most homes built before 1978.
 
 A walk-through before you spend money shows which projects are worth doing. My longer checklist is in [preparing your home for sale](/preparing-your-home-for-sale/), and the [seller guide](/seller-guide/) explains pricing and the selling process.
 
@@ -125,7 +125,7 @@ To fit two moves together, you can close on both homes the same day, close on yo
 
 ## What are the differences between downsizing in Missouri and Illinois?
 
-**The process is similar, but taxes, disclosures and closing details differ, and they can change which side of the river makes sense for you.** Illinois charges a transfer tax on a sale that Missouri does not, and Illinois requires a seller disclosure report that Missouri does not. The two states also differ on property tax and on vehicle tax. Because I am licensed in both, I can compare specific homes on each side. The side-by-side is in [downsizing in Missouri vs. Illinois](/resources/downsizing-in-missouri-vs-illinois/), and the [buyer guide](/buyer-guide/) covers the buying side of these differences.
+**The process is similar, but taxes, disclosures and closing details differ, and they can change which side of the river makes sense for you.** Illinois charges a transfer tax on a sale that Missouri does not, and Illinois law requires a specific seller disclosure report before the contract is signed. The two states also differ on property tax bills and on vehicle tax. Because I am licensed in both, I can compare specific homes on each side. The side-by-side is in [downsizing in Missouri vs. Illinois](/resources/downsizing-in-missouri-vs-illinois/), and the [buyer guide](/buyer-guide/) covers the buying side of these differences.
 
 ## What happens if I sell before finding my next home?
 

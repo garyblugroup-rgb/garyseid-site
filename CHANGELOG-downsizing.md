@@ -16,3 +16,8 @@ Restore point: branch `restore/2026-12-19` (production at commit 02d81f3).
 * Contextual links added to the seller guide FAQ, buyer guide and About page (`BODY_LINKS`).
 * Added `VERIFICATION-CHECKLIST.md`, `AI-CONTENT-SPEC.md`; extended `tests/validate_site.py` (baseline preservation, placeholder and webinar text, heading order, alt text, redirect rule).
 * Fixed a bug where `{{case:slug}}` embeds were wrapped in a paragraph.
+
+## 2026-12-19 (final preparation)
+* Final fact verification against official sources; revised wording on the MO vs IL page, downsizing guide and buy-and-sell page (see VERIFICATION-CHECKLIST.md). Removed generalized property tax rates, the "four to six weeks" claim and unverified Missouri radon and Illinois vehicle claims. Added Madison County to the mine subsidence statement.
+* Patrick Ferry methodology alignment: case studies now require `question`, `parent` (validated, must be in `related`) and a private `inventory` row; optional `check_first`, `other_option_fits`; confidentiality checks for addresses and prices; local guides need `local_difference` and near-duplicates fail; `src/case_inventory.py`, `case-studies/INVENTORY.csv`, `case-studies/CASE-STUDY-INTAKE.md`.
+* Added CREDENTIALS-FOR-CONFIRMATION.md.

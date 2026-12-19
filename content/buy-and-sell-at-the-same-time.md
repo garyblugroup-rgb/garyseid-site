@@ -81,7 +81,7 @@ Contract forms and rules differ between Missouri (St. Louis REALTORS forms) and 
 
 ## How do Missouri and Illinois differ?
 
-**The timing strategy is the same, but costs and paperwork differ.** Illinois sales involve a transfer tax and a required seller disclosure report that Missouri does not have, and occupancy permits and municipal inspections can add weeks. Because I am licensed in both states, I can plan a move across the river. See [downsizing in Missouri vs. Illinois](/resources/downsizing-in-missouri-vs-illinois/) for the seller side and the [Missouri vs. Illinois section of the buyer guide](/buyer-guide/#g-mo-il) for the buying side.
+**The timing strategy is the same, but costs and paperwork differ.** Illinois sales involve a state transfer tax and a required seller disclosure report, and occupancy permits and municipal inspections can add weeks. Because I am licensed in both states, I can plan a move across the river. See [downsizing in Missouri vs. Illinois](/resources/downsizing-in-missouri-vs-illinois/) for the seller side and the [Missouri vs. Illinois section of the buyer guide](/buyer-guide/#g-mo-il) for the buying side.
 
 ## How do I plan a move that avoids carrying two homes?
 

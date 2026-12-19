@@ -76,6 +76,8 @@ service:
 **case-study** (all required when published):
 
 ```yaml
+question: The question a future client asks that this story answers.
+parent: downsizing                     # the parent authority page, chosen FIRST (published guide, article or existing page)
 client: "Maria, Belleville"           # exactly as the client approved
 facts: ["Belleville, IL", "Sold in 2025"]
 objective: What the client wanted.
@@ -89,12 +91,21 @@ factors: What shaped the recommendation.
 decision: What the client chose.
 role: What Gary did.
 outcome: The verified result. Use figures only if documented.
+check_first: Optional. What the next client should check first.
+other_option_fits: Optional. When a different option might fit better.
+inventory:                             # private row, never shown
+  market: City or area, anonymized
+  decision: The decision the client faced
+  property: Kind of home
+  proof: Documents that verify the outcome
+  next_question: The next question this story raises
 lessons:
   - A lesson for other homeowners.
 permissions:
   client_approved: true
   identifying_info_approved: true
   approved_on: 2026-12-19
+  price_approved: false                # true only if the client approved publishing prices
 verified:
   source: Closing statement and contract reviewed
   checked_on: 2026-12-19
@@ -104,7 +115,7 @@ testimonial:                           # optional, a real review only
   attribution: First name, Google review
   source: Google Business Profile
 related:
-  - downsizing
+  - downsizing                         # must include the parent
 ```
 
 Setting `related` to an authority page makes the story appear on that page under "Client examples". `standalone: false` keeps it off its own URL (use `{{case:slug}}` to embed it).
@@ -113,7 +124,7 @@ Setting `related` to an authority page makes the story appear on that page under
 
 **video** (published only with a real link): `video_url`. Optional `thumbnail_url` and `upload_date`.
 
-**market-guide**: `area` (list in quotes, such as `["Edwardsville, IL"]`), `data_as_of` (date), `data_source` (dataset name). Include only figures that source supports as of that date.
+**market-guide**: `area` (list in quotes, such as `["Edwardsville, IL"]`), `data_as_of` (date), `data_source` (dataset name), `local_difference` (what is different about this place that changes the advice, with evidence). Never write a local guide by swapping the place name in another one; near-duplicates fail the build. Include only figures that source supports as of that date.
 
 **Optional on any page:** a `webinar` block (`title`, `when`, `url`) places a registration box. Only when a real session exists with a link on `webinar.garyseid.com`.
 
@@ -189,6 +200,14 @@ Call or text 314-494-6038 | tel:+13144946038
 * Do not use future dates except `starts_at` on a real webinar.
 
 ## 7. Case study requirements
+
+Follow Patrick Ferry's Digital Authority method, in this order:
+1. **Choose the parent page first.** Ask: would the advice change a few miles away (place), for a different seller in the same house (situation), or for a different kind of home (property)? Strengthen an existing guide before creating anything new. The parent goes in `parent` and in `related`.
+2. **Decide how much to build.** Improve the matching page; add a section for a narrower question; use a standalone case study only for a distinct decision, action and documented outcome; otherwise embed a short example (`standalone: false` and `{{case:slug}}` in the parent). If evidence is missing, stop and ask for the most important missing fact.
+3. **Write for the next client:** answer one specific `question`; show objective, challenge, options, decision, Gary's role and the verified outcome; add `check_first` and `other_option_fits` when known.
+4. **Connect the pages:** write the sentence in the parent that links to the case and the sentence in the case that links back. Mark proposed links pending.
+5. **Add the private inventory row** (`inventory:`).
+6. Anonymize by default. Without `identifying_info_approved: true` the build rejects street addresses, and without `price_approved: true` it rejects dollar prices.
 
 Only write a case study from documents the person provides: the client's written permission, the contract or closing statement, and their notes. Do not create composite or illustrative clients. If any `permissions` or `verified` fact is missing, set `status: draft` and list what is missing at the top of the body as an HTML-free line starting with `TODO:`. Quote testimonials only from a real posted review, word for word. Do not state sale prices, savings or dates that are not in the provided documents.
 
